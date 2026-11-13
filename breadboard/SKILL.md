@@ -13,13 +13,9 @@ Use the repository's existing breadboard owner and renderer when present. Otherw
 
 Identify the actor, starting situation, goal and observable outcome. Bound the workflow by that outcome. Read the owning instructions, accepted requirements and any supplied description, walkthrough, sketch or recording. Ask only for material product intent that those sources cannot establish.
 
-Before reading implementation to discover, check or clarify behavior, complete this prerequisite. It applies to new maps, review fixes, added stories and requirements, and maintenance after a change.
+For a focused update, read the accepted decision, the changed code at each affected handoff, and the relevant tests. Start from the user's action and trace what happens next, including what is saved, what can fail and what the person can do to recover. Use the existing product description when it covers the behavior. For an unfamiliar workflow or a deeper investigation of variants and interruptions, use [product-description](../product-description/SKILL.md).
 
-1. Load [product-description](../product-description/SKILL.md). In Claude Code, invoke the `Skill` tool with `{"skill":"product-description"}`. In a host without a skill loader, read the complete linked `SKILL.md` through the filesystem. A name, catalogue description or link in this file does not load the method. If the skill cannot be loaded or read, report that dependency as blocked before investigating behavior.
-2. Read that skill's `references/product-kinds.md` and `references/document-template.md`, then apply its discovery method to the requested workflow. Use an existing product description where available and investigate missing or uncertain behavior from the owning code and tests.
-3. Carry the findings into the map's stories, requirements and gaps, retaining links to the description, sources and verification. Keep source-derived findings distinct from runtime observations.
-
-This loads the behavioral method for the current breadboard task. It does not require a full description repo or authorize additional commits, delegation or product execution. Layout-only changes that preserve behavioral claims do not require this discovery pass.
+Carry the findings into the affected stories, requirements and gaps. Link the source and the exact check when available. Keep source-derived behavior, observed behavior and deployment evidence distinct.
 
 Choose the representation the task needs. An existing-behavior map follows code. A proposed map follows stated intent and labels unimplemented parts. A comparison keeps both visible. Code establishes implemented behavior; accepted requirements establish intended behavior. Preserve a discrepancy instead of silently changing either authority.
 
@@ -37,7 +33,7 @@ A breadboard describes working parts and their relationships. Its boxes are not 
 
 Write each story as a situation, an attempt and an outcome. Select the actual wires it traverses. Include meaningful alternatives such as already-complete work, cancellation, failure or retry. Choose stories that reveal different behavior rather than enumerating every permutation.
 
-For every story except All wiring, author a short numbered path in everyday language. Selecting the story must reveal who acts, what happens next, and the outcome. Connect each step to the wires it explains; distinguish alternative branches from successive events. Put its exact executable check beside the story when one exists and state any proof gap. Provide each check’s exact name, link and coverage. State the specific gap wherever a branch, outcome or runtime is unproved. The generator rejects missing steps and stories with neither a named check nor a gap. Existing definitions must meet this contract when regenerated.
+For every story except All wiring, author a short numbered path in everyday language. Selecting the story must reveal who acts, what happens next, and the outcome. Connect each step to the wires it explains; distinguish alternative branches from successive events. Put its exact executable check beside the story when one exists and state any proof gap. Provide each check’s exact name, link and coverage. State the specific gap wherever a branch, outcome or runtime is unproved. The bundled generator rejects missing steps, undeclared check links and stories with neither a named check nor a gap. When using a repository renderer, open a story and confirm that it renders the steps and checks. Fix any incompatibility at the shared owner when the task includes that renderer.
 
 Write requirements as obligations the product must satisfy. Link each to the responsible connected blocks and explain the action, owner and recovery. Requirements can span stories and workflows. Keep unmet obligations and unknown behavior visible in framing or supporting decisions. Do not invent wiring to make an obligation look satisfied.
 
@@ -79,10 +75,12 @@ For local source inspection, run `node "$SKILL_DIR/scripts/serve.mjs" .` from th
 
 Report the map location, represented revision or source state, consequential gaps and proof limits. The HTML embeds the interactive viewer. Its adjacent contract and local source files remain part of the bundle; remote links still need network access.
 
-## Maintain after a change
+## Check a story on demand
 
-Start with the changed code or accepted decision and the current map. Run `check` before changing baselines. Follow the affected block and requirement IDs through the stories, wires, walkthroughs, framing and linked views. Update only the affected meaning and preserve useful manual explanations.
+Treat a finished board as a dated snapshot. Record the reviewed revision and place a link in the feature's existing README or agent entry point. Keep it current when it has an ongoing job and a named owner.
 
-Read the changed source and compare the requirement before recording its new hash. Use `record-sources ... --source relative/path` to refresh only reviewed references. A missing runtime proof remains missing after the code hash changes. Regenerate and inspect the affected views, then run `check` again. Summarize behavior changes and unresolved discrepancies without turning implementation into an automatic approval of intent.
+1. Open the story you need. Run the repository's checker before changing its pins. Compare the story's linked code and tests from the last reviewed revision to the target revision. Follow moved code and new callers or writers that can reach the same outcome.
+2. Decide whether the story still holds, the behavior changed deliberately, the code may break an agreed promise, or the evidence is missing. Use the smallest existing test or verification recipe that can settle a runtime question. A formal check can support a specific property within its stated scope and assumptions.
+3. Update only the affected story, steps, wires, requirements and links when the evidence warrants it. Record the review date, revision and remaining limits. Refresh only reviewed pins with `record-sources ... --source relative/path` or the repository's equivalent. Retain the last reviewed pin where evidence is unavailable. Regenerate, open the checked story and rerun the checker.
 
 Authoring a map authorizes no product changes, credential access, dependency installation, publication, commits or autonomous delegation. Follow the current task's authority for those actions. Viewer provenance and local distribution limits are in [NOTICE.md](NOTICE.md).

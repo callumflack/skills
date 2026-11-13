@@ -20,7 +20,7 @@ These skills specify different layers of a change before implementation.
   npx skills@latest add callumflack/skills --skill product-description
   ```
 
-- **[`breadboard`](breadboard/SKILL.md)**. Create and maintain interactive product workflow maps with selectable stories, requirements, runtime wiring, code references and proof boundaries. It loads [`product-description`](product-description/SKILL.md) before investigating behavior, so invoke breadboard alone for the complete mapping workflow. Its bundled Unity viewer has a separate [source and distribution notice](breadboard/NOTICE.md).
+- **[`breadboard`](breadboard/SKILL.md)**. Create and maintain interactive product workflow maps with selectable stories, requirements, runtime wiring, code references and proof boundaries. Use [`product-description`](product-description/SKILL.md) for deeper discovery of unfamiliar workflows. Its bundled Unity viewer has a separate [source and distribution notice](breadboard/NOTICE.md).
 
   ```sh
   npx skills@latest add callumflack/skills --skill breadboard
