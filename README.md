@@ -59,7 +59,7 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
   ```sh
   npx skills@latest add callumflack/skills --skill atomic-commit-slicing
   ```
-- **[`human-first-linear`](human-first-linear/SKILL.md)**. Explain, draft, or edit Linear issues, projects and status updates in human-first form, routing progress reports to native updates while preserving source claims and authorization boundaries.
+- **[`human-first-linear`](human-first-linear/SKILL.md)**. Write Linear issues, comments, and project updates with a plain-language result up front, a clear decision request, and traceable evidence below when needed.
   ```sh
   npx skills@latest add callumflack/skills --skill human-first-linear
   ```

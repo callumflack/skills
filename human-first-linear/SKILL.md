@@ -1,6 +1,6 @@
 ---
 name: human-first-linear
-description: Explains, drafts, and edits Linear issues, projects, and project status updates in human-first form. Use for issue wording, project descriptions, progress reports, or cleanup that must preserve source claims and use the correct Linear surface.
+description: Explains, drafts, and edits Linear issues, issue comments, projects, and project status updates in human-first form. Use for task descriptions, progress comments, decision requests, or project reports that need a clear human summary and traceable evidence.
 ---
 
 # Human-First Linear
@@ -20,6 +20,7 @@ Conversation context counts as authorization. When the mode remains unclear, use
 | Content | Destination |
 | --- | --- |
 | A task's problem, solution, scope, or completion criteria | Issue description |
+| A dated result, progress milestone, blocker, or decision request about a task | Issue comment |
 | A short explanation of what the project is for | Project summary |
 | Project purpose, agreed scope, release boundaries, and canonical resource links | Project description |
 | Progress since the last report, results, blockers, delivery state, and next steps | Native project status update |
@@ -30,6 +31,44 @@ Interpret “update the project” from the requested content and context. A pro
 For a project report, read the project and recent native updates, then use the platform's native project-update operation (for example, `save_status_update` with `type: project`). A report-only request does not authorize changing project metadata. Preserve the existing health unless the requested work and evidence support reassessing it. If the native operation is unavailable, return a draft and name the limitation; do not substitute a description, document, or comment or retry an uncertain create blindly.
 
 When moving a misplaced report, preserve its claims and evidence dates. Save and read back the native update before removing the report from the description; keep durable scope and resource links in the description. Create a new report for new progress; edit an earlier update only to correct that update or when explicitly requested.
+
+## Issue Progress Comments
+
+Give someone skimming the issue enough to understand the result and act. Leave the verification trail below so another person or agent can pick up the work.
+
+1. **Name the exact task first.** If an issue tracks several related tasks, use the product's task name and a short qualifier where it helps. For example, use **Post about the app on X** for submitted posts and **Try out the app · app access** for grants. Add the date when the counts describe a snapshot.
+2. **Lead with what happened and what remains.** Use one plain sentence or a short bold line. Add a small table when several outcomes or counts are easier to scan as rows. Show the total when it helps readers reconcile the counts, and label estimates and snapshots.
+3. **State what the team needs to decide.** Name the open decision and the practical consequence. Include an owner or a deadline when established. Link the issue, queue, or discussion someone needs to act from.
+4. **Keep the evidence under Agent notes.** Use Linear's collapsible `>>> Agent notes` block for how the result was verified, scope and inputs, relevant limitations, and the source links needed to resume. Include concrete identifiers, checks, or error counts when they explain the outcome. Use enough detail to distinguish verified results from inference. Leave anything the team needs to decide in the visible summary.
+5. **Read the saved comment back.** Check the task name, outcome, table, decision request, and notes on the intended issue. If a decision changes the issue's durable scope or current blocker, update the relevant part of the description as well when authorized. Link to the comment for the dated evidence.
+
+Use this shape for a batch update. Omit the table or notes when the comment has a single short result and no supporting detail.
+
+<!-- prettier-ignore-start -->
+
+```markdown
+**Post about the app on X · 16 Nov**
+
+**24 approved · 1,200 XP awarded · 16 still in review.** This task covers submitted X post links.
+
+| Outcome | Claims |
+| -- | --: |
+| Approved · 50 XP each | 24 |
+| Missing a usable post link | 10 |
+| Post unavailable | 6 |
+| **Total reviewed** | **40** |
+
+Should we ask the 10 members with missing links to retry, and who should review the six posts we could not open?
+
+>>> Agent notes
+
+* Verified the submitted post against the member's linked X account and checked that it mentioned the app.
+* Reconciled 24 approvals against 24 ledger credits of 50 XP. All 16 held claims were still pending after the run.
+
+>>>
+```
+
+<!-- prettier-ignore-end -->
 
 ## Workflow
 
@@ -74,6 +113,6 @@ over:
 
 ## Done Gate
 
-In every mode, the first screenful explains the work: an issue leads with its problem and solution or unresolved decision; a project description leads with purpose and scope; a status update leads with the result or blocker and next action. Unique operational information is retained or linked to a verified owner.
+The first screenful explains the work. An issue leads with its problem and proposed change or open decision. A project description leads with purpose and scope. A project status update leads with the result or blocker and next action. An issue comment leads with the exact task, outcome, and decision, with supporting evidence below. Retain unique operational information or link to its verified owner.
 
 For Draft and Live edit of existing content, every original claim is accounted for. For Live edit, only authorized fields changed and the saved destination was verified. A project report is complete only when the native update was read back; editing or reading back the project description does not prove an update was posted. For Explain, no external write occurred.
