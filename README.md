@@ -47,7 +47,7 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
   ```sh
   npx skills@latest add callumflack/skills --skill ask-astra
   ```
-- **[`pstack-codex`](pstack-codex/SKILL.md)**. Run pstack skills in Codex without applying Cursor model slugs or Task-tool instructions literally.
+- **[`pstack-codex`](pstack-codex/SKILL.md)**. Run pstack skills in Codex with supported model routing, collaboration tools, and inherited user authorization for workflow publication.
   ```sh
   npx skills@latest add callumflack/skills --skill pstack-codex
   ```
