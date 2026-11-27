@@ -57,6 +57,18 @@
       "title": "Sensemaking",
       "description": "Work through experience and friction to understand what is happening before deciding what to do.",
       "skills": ["reframe", "curious", "friction-inquiry"]
+    },
+    {
+      "title": "Intent specialists",
+      "description": "Portable roles for coordination, implementation, diagrams, and review.",
+      "skills": [
+        "intent-lead",
+        "intent-dev-bro",
+        "intent-diagram-maker",
+        "intent-ui-designer",
+        "intent-state-machine-auditor",
+        "intent-security-review"
+      ]
     }
   ]
 }

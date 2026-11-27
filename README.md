@@ -177,6 +177,35 @@ Work through experience and friction to understand what is happening before deci
   npx skills@latest add callumflack/skills --skill friction-inquiry
   ```
 
+## Intent specialists
+
+Portable adaptations of six [Sutter Hill Intent specialists](https://github.com/sutterhill/intent-specialists). The [plugin setup](scripts/README.md#intent-plugin) exposes the same skills under `intent:` in plugin-capable harnesses.
+
+- **[`intent-lead`](intent-lead/SKILL.md)**. Coordinate a shared spec, bounded assignments, and integrated verification.
+  ```sh
+  npx skills@latest add callumflack/skills --skill intent-lead
+  ```
+- **[`intent-dev-bro`](intent-dev-bro/SKILL.md)**. Implement a scoped change and verify the real flow.
+  ```sh
+  npx skills@latest add callumflack/skills --skill intent-dev-bro
+  ```
+- **[`intent-diagram-maker`](intent-diagram-maker/SKILL.md)**. Render a system, flow, or plan as a diagram with Pele.
+  ```sh
+  npx skills@latest add callumflack/skills --skill intent-diagram-maker
+  ```
+- **[`intent-ui-designer`](intent-ui-designer/SKILL.md)**. Review an interface decision using Luke Wroblewski’s published work.
+  ```sh
+  npx skills@latest add callumflack/skills --skill intent-ui-designer
+  ```
+- **[`intent-state-machine-auditor`](intent-state-machine-auditor/SKILL.md)**. Trace implicit lifecycle states, invalid transitions, and late events.
+  ```sh
+  npx skills@latest add callumflack/skills --skill intent-state-machine-auditor
+  ```
+- **[`intent-security-review`](intent-security-review/SKILL.md)**. Review authorized source code for security defects and recommend repairs.
+  ```sh
+  npx skills@latest add callumflack/skills --skill intent-security-review
+  ```
+
 ## Archive
 
 Retired or uncertain bodies live in [`archive`](archive/README.md). They are retained for review, not published as active skills.
@@ -184,6 +213,8 @@ Retired or uncertain bodies live in [`archive`](archive/README.md). They are ret
 ## License
 
 Original skills are MIT licensed unless a skill says otherwise.
+
+The Intent specialist skills are original MIT-licensed adaptations. Each skill includes a source notice and links to the upstream work.
 
 [`cognitive-load`](cognitive-load/SKILL.md) is adapted from Artem Zakirullin's [`cognitive-load`](https://github.com/zakirullin/cognitive-load) prompt and is published with CC-BY-4.0 attribution.
 

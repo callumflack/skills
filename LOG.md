@@ -1,5 +1,10 @@
 # Worklog
 
+## 2026-11-27 — Intent specialist skills
+
+- **Scope:** Publish portable adaptations of all six Sutter Hill specialists from this Skills repository. Use Pele to render diagrams. Keep the original workflows attributed, the active harness's model and permissions in force, and the security review read-only. Package native `intent:` invocations from the same source and check upstream every other week.
+- **Delivery:** Prepare the public change from current `main` in an isolated checkout. The authoring checkout contains unrelated changes and stays under its existing ownership. Use original skill text and link to the pinned upstream definitions.
+
 ## 2026-11-02 — Complete accumulated Skills changes
 
 - **Authorized delivery:** Callum requested reconciling the remaining local work, committing it in coherent groups and pushing it, with a clean Skills checkout. The groups are Markdown paragraph guidance and its checker; Pi runtime links and documentation; Homebase Playbooks references; deliberate learning capture and its catalogue entries; and goal-aware next-action guidance in `so-what`.

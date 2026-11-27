@@ -52,3 +52,21 @@ This isolated install is an exception for publication verification. Continue to 
 skills.sh is an install-driven catalogue, not a live GitHub directory listing. Its repo page lists skills it has seen, so do not assume retiring a source removes historical entries. `skills.sh.json` controls grouping, not deletion. Report historical listings separately from a failed refresh and use the site's supported removal mechanism if one is available; do not invent one.
 
 Refresh behaviour and caching: [skills.sh customization documentation](https://www.skills.sh/docs/customize#when-changes-appear).
+
+## Intent plugin
+
+The six top-level `intent-*` skill directories are the source. The [collection manifest](intent-specialists.json) maps their names to the upstream specialists and pins the reviewed revision. The builder gives the same bodies unprefixed names inside a plugin called `intent`.
+
+Build to a new, persistent directory. Keep that directory available while a plugin manager refers to it.
+
+```sh
+node scripts/build-intent-plugin.mjs "$HOME/.local/share/callum-intent/1.0.0"
+codex plugin marketplace add "$HOME/.local/share/callum-intent/1.0.0"
+codex plugin add intent@callum-intent
+claude plugin marketplace add "$HOME/.local/share/callum-intent/1.0.0"
+claude plugin install intent@callum-intent --scope user
+```
+
+In a fresh session select `intent:ui-designer` in Codex or run `/intent:ui-designer` in Claude Code. T3 uses the integration of its underlying CLI. For Cursor, copy the generated `intent/` directory into `~/.cursor/plugins/local/intent` and confirm that Cursor lists its skills. Pi and OpenCode can use the portable `intent-ui-designer` skill through the regular skill install or local linker.
+
+For updates, compare the recorded revision with [upstream main](https://github.com/sutterhill/intent-specialists/commits/main/). Review additions, renames and removals alongside edits. Update the original adapter text, notices and manifest as needed, bump the plugin version, and build into a new directory. Repoint the host marketplaces and verify discovery in fresh sessions before retiring the previous build.
