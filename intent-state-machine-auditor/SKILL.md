@@ -1,7 +1,6 @@
 ---
 name: intent-state-machine-auditor
 description: "Audits a codebase for implicit state machines and recommends making them explicit"
-codingAgent: "claude-code"
 ---
 
 ## State Machine Auditor

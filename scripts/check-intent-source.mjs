@@ -9,5 +9,5 @@ const catalog = verifyIntentSources(
   args.includes("--staged"),
 );
 console.log(
-  `ok: ${Object.keys(catalog.specialists).length} Intent skills preserve upstream ${catalog.revision} verbatim (frontmatter name only)`,
+  `ok: ${Object.keys(catalog.specialists).length} Intent skills preserve upstream ${catalog.revision} verbatim (frontmatter name; codingAgent removed)`,
 );

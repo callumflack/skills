@@ -57,7 +57,7 @@ Refresh behaviour and caching: [skills.sh customization documentation](https://w
 
 ## Intent skills
 
-The six top-level `intent-*` directories contain verbatim upstream imports. The [collection manifest](intent-specialists.json) maps every upstream file to an installable skill and pins the revision and SHA-256 hashes. Each `references/` file is byte-for-byte upstream; `SKILL.md` changes only the frontmatter `name`.
+The six top-level `intent-*` directories contain verbatim upstream imports. The [collection manifest](intent-specialists.json) maps every upstream file to an installable skill and pins the revision and SHA-256 hashes. Each `references/` file is byte-for-byte upstream; `SKILL.md` changes the frontmatter `name` and removes the upstream `codingAgent` field.
 
 Use the normal local linker for Codex, Claude Code, Cursor and Pi; OpenCode reads the shared registry and T3 uses its underlying agent's discovery. Public consumers install the standalone skills with the commands in the root README. The former `intent:` plugin was a duplicate copy with a different namespace; it is retired. Do not rebuild or reinstall it.
 
@@ -65,7 +65,7 @@ Use names such as `intent-ui-designer` in every harness. Start a fresh agent ses
 
 ### Intent source updates
 
-Callum requires these files verbatim. The previous handwritten adaptations discarded the specialist instructions and are superseded. Preserve the original tools, models, role, voice, formatting and wording. Installation changes only frontmatter `name`; neither formatting nor host adaptation may rewrite the imported material. Keep metadata, attribution and licensing notes outside the upstream text.
+Callum requires these files verbatim. The previous handwritten adaptations discarded the specialist instructions and are superseded. Preserve the original tools, models, role, voice, formatting and wording. Installation changes frontmatter `name` and removes `codingAgent`; neither formatting nor host adaptation may rewrite the imported material. Keep metadata, attribution and licensing notes outside the upstream text. The 1 December 2026 direction explicitly removes upstream harness selection from the installed skills; raw references remain unchanged.
 
 After an upstream update is accepted, fetch its checkout and run:
 
@@ -74,4 +74,4 @@ node scripts/import-intent-specialists.mjs /path/to/intent-specialists
 npm run intent:check
 ```
 
-The importer reads committed Git bytes and refuses to omit added, renamed or removed upstream files. Update the manifest's mapping deliberately when its inventory changes. The regular `npm run verify` and pre-commit check of staged files reject any changes beyond the frontmatter name. The formatter excludes imported files. Tests demonstrate that a rewritten prompt, edited original or rewritten staged snapshot fails.
+The importer reads committed Git bytes and refuses to omit added, renamed or removed upstream files. Update the manifest's mapping deliberately when its inventory changes. The regular `npm run verify` and pre-commit check of staged files reject any changes beyond the frontmatter name and removal of `codingAgent`. The formatter excludes imported files. Tests demonstrate that a rewritten prompt, edited original or rewritten staged snapshot fails.

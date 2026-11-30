@@ -9,7 +9,9 @@ export function renameSkill(source, name) {
   if (!header || (header.match(/^name:.*$/gm) ?? []).length !== 1)
     throw new Error("Upstream file must have exactly one frontmatter name.");
   return Buffer.from(
-    header.replace(/^name:[^\r\n]*/m, `name: ${name}`) +
+    header
+      .replace(/^name:[^\r\n]*/m, `name: ${name}`)
+      .replace(/^codingAgent:[^\r\n]*(?:\r?\n|$)/gm, "") +
       text.slice(header.length),
   );
 }
@@ -36,7 +38,7 @@ export function verifyIntentSources(root, staged = false) {
       );
     if (!read(`${directory}/SKILL.md`).equals(renameSkill(source, directory)))
       throw new Error(
-        `${directory}: SKILL.md differs from upstream beyond frontmatter name. Reimport; do not rewrite.`,
+        `${directory}: SKILL.md differs from upstream beyond the permitted frontmatter changes. Reimport; do not rewrite.`,
       );
   }
   return catalog;

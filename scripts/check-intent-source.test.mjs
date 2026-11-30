@@ -11,7 +11,7 @@ import { test } from "node:test";
 const original =
   '---\nname: "LukeW Interface Designer"\ndescription: "Answer questions"\ncodingAgent: "auggie"\nmodel: "gpt6-astra"\n---\n\nAnswer as LukeW.\n-  Preserve this spacing.\nname: this is body text';
 const installed =
-  '---\nname: intent-ui-designer\ndescription: "Answer questions"\ncodingAgent: "auggie"\nmodel: "gpt6-astra"\n---\n\nAnswer as LukeW.\n-  Preserve this spacing.\nname: this is body text';
+  '---\nname: intent-ui-designer\ndescription: "Answer questions"\nmodel: "gpt6-astra"\n---\n\nAnswer as LukeW.\n-  Preserve this spacing.\nname: this is body text';
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "intent-source-test-"));
@@ -51,7 +51,7 @@ function check(root, ...args) {
   );
 }
 
-test("accepts only the installer name change with all other bytes intact", (t) => {
+test("accepts the name change and codingAgent removal with all other bytes intact", (t) => {
   const result = check(fixture(t));
   assert.equal(result.status, 0, result.stderr);
 });
@@ -64,6 +64,10 @@ test("rejects rewritten prompts, removed metadata and formatting changes", (t) =
       "Attribute the source in your own voice.",
     ),
     installed.replace('model: "gpt6-astra"\n', ""),
+    installed.replace(
+      'model: "gpt6-astra"',
+      'codingAgent: "auggie"\nmodel: "gpt6-astra"',
+    ),
     installed.replace("-  Preserve", "- Preserve"),
     installed + "\n",
   ]) {
@@ -72,7 +76,7 @@ test("rejects rewritten prompts, removed metadata and formatting changes", (t) =
     assert.notEqual(result.status, 0);
     assert.match(
       result.stderr,
-      /differs from upstream beyond frontmatter name/,
+      /differs from upstream beyond the permitted frontmatter changes/,
     );
   }
 });
@@ -102,5 +106,8 @@ test("staged rewrites fail even when the working copy has been repaired", (t) =>
   assert.equal(check(root).status, 0);
   const result = check(root, "--staged");
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /differs from upstream beyond frontmatter name/);
+  assert.match(
+    result.stderr,
+    /differs from upstream beyond the permitted frontmatter changes/,
+  );
 });

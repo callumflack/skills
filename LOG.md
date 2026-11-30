@@ -1,5 +1,12 @@
 # Worklog
 
+## 2026-12-01 — Remove upstream harness selection
+
+- **Direction:** Callum explicitly requested removing Auggie from our version and keeping model choice overridable. Remove `codingAgent` from installed Intent frontmatter, including the Claude-specific value, while preserving every complete upstream original in `references/`. Retain upstream model defaults and every prompt-body byte. This authorizes that additional packaging exception to the earlier name-only contract.
+- **Delivery:** Update the generator, source guard, existing regression cases and source notices; publish the scoped Skills change, refresh through the isolated installer and advance the Agents Skills pin. Do not recreate a plugin, change the upstream source or introduce a fixed Fable default.
+
+- **Verified:** All six raw originals and prompt bodies remain byte-identical. `codingAgent` is absent through the shared registry and all four runtimes. The normal verify gate and source regressions pass, including rejection of a reintroduced `codingAgent`. A real Claude CLI session loaded `intent-ui-designer` while using only `claude-fable-5-2`. The original Friday heartbeat retains its existing chat, schedule and acceptance boundary and now permits this codingAgent-only packaging exception.
+
 ## 2026-11-30 — Prune the public collection
 
 - **Accepted scope:** Callum approved the assessment's pruning: retain accordion-plan, audible-attention and ui-grammar improvements; leave the two model presets and retired social capture; remove public Pstack-Claude, technical capture and Vana replay skills. Consolidate their useful parts into personal Claude configuration, the KB capture playbook and Vana QA runbook. Correct skill claims that grant dependency-install permission.

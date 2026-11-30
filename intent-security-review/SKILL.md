@@ -1,7 +1,6 @@
 ---
 name: intent-security-review
 description: "Finds real, exploitable security vulnerabilities in code"
-codingAgent: "auggie"
 model: "opus4.7"
 ---
 

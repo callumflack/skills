@@ -1,7 +1,6 @@
 ---
 name: intent-diagram-maker
 description: "Turns systems, flows, and plans into clear diagrams in chat and notes"
-codingAgent: "auggie"
 model: "opus5.5"
 ---
 
