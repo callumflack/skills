@@ -124,7 +124,7 @@ Every visible delta should have one named cause. Content may derive internal geo
 
 When a visual mismatch across states suggests missing design-system ownership:
 
-For disputed action, feedback, recovery, or inline-control grouping, read [The gap was not spacing](references/action-owned-feedback-case-study.md).
+For disputed action, feedback, recovery, or inline-control grouping, or copy-fit changes that alter component typography, read [The gap was not spacing](references/action-owned-feedback-case-study.md), including its accepted and rejected contrasts.
 
 1. Freeze the accepted state as the baseline.
 2. Compare variants and name the only allowed cause of each visible delta.

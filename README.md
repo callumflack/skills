@@ -26,7 +26,7 @@ These skills specify different layers of a change before implementation.
   npx skills@latest add callumflack/skills --skill breadboard
   ```
 
-- **[`ui-grammar`](ui-grammar/SKILL.md)**. Describe or design a React UI through its visual vocabulary, JSX tree, ownership, constraints, states, actions, effects, and proof. See [prompt examples](ui-grammar/README.md) for turning a visual correction into a reusable design-system relationship.
+- **[`ui-grammar`](ui-grammar/SKILL.md)**. Describe or design a React UI through its visual vocabulary, JSX tree, ownership, constraints, states, actions, effects, and proof. See [prompt examples](ui-grammar/README.md) for turning a visual correction into a reusable design-system relationship, and [case-study contrasts](ui-grammar/references/action-owned-feedback-case-study.md#further-contrasts-from-the-october-corrections) for copy fitting and feedback scope.
   ```sh
   npx skills@latest add callumflack/skills --skill ui-grammar
   ```
@@ -39,9 +39,21 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
 
 ## Planning and execution
 
+- **[`audible-attention`](audible-attention/SKILL.md)**. Deliver verified spoken requests when AFK work needs a human decision, approval or manual action, while independent work continues.
+  ```sh
+  npx skills@latest add callumflack/skills --skill audible-attention
+  ```
 - **[`orchestrate-astra`](orchestrate-astra/SKILL.md)**. Use Astra to orchestrate work and delegate to whichever model fits the assignment.
   ```sh
   npx skills@latest add callumflack/skills --skill orchestrate-astra
+  ```
+- **[`orchestrate-deepseek`](orchestrate-deepseek/SKILL.md)**. Run a chat as an orchestrator that hands all implementation to DeepSeek subagents through T3 Code.
+  ```sh
+  npx skills@latest add callumflack/skills --skill orchestrate-deepseek
+  ```
+- **[`orchestrate-fable`](orchestrate-fable/SKILL.md)**. Run a Fable 5.2 chat as an orchestrator that hands all implementation to Claude Sonnet 5.5 subagents through T3 Code, with Opus 5.5 as the backup.
+  ```sh
+  npx skills@latest add callumflack/skills --skill orchestrate-fable
   ```
 - **[`ask-astra`](ask-astra/SKILL.md)**. Consult Astra as a read-only advisor while the calling agent retains task ownership.
   ```sh
@@ -50,6 +62,10 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
 - **[`pstack-codex`](pstack-codex/SKILL.md)**. Run pstack skills in Codex with supported model routing, collaboration tools, and inherited user authorization for workflow publication.
   ```sh
   npx skills@latest add callumflack/skills --skill pstack-codex
+  ```
+- **[`pstack-claude`](pstack-claude/SKILL.md)**. Run pstack skills in Claude Code, with the model for each pstack role set in one table.
+  ```sh
+  npx skills@latest add callumflack/skills --skill pstack-claude
   ```
 - **[`thread-homebase`](thread-homebase/SKILL.md)**. Review and prioritise recent Codex work from one homebase thread without mistaking idle tasks for finished work.
   ```sh
@@ -63,6 +79,10 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
   ```sh
   npx skills@latest add callumflack/skills --skill human-first-linear
   ```
+- **[`accordion-plan`](accordion-plan/SKILL.md)**. Compress ideation and early plans into plain bullets while keeping concrete examples and choices.
+  ```sh
+  npx skills@latest add callumflack/skills --skill accordion-plan
+  ```
 - **[`build-loop-plan`](build-loop-plan/SKILL.md)**. Turn a spec or PRD into a local `.scratch` implementation plan with executable slices, evidence gates, and closeout rules.
   ```sh
   npx skills@latest add callumflack/skills --skill build-loop-plan
@@ -70,6 +90,10 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
 - **[`ralph-iteration`](ralph-iteration/SKILL.md)**. Run one Ralph planning or build iteration from project prompts, requirements, plans, and backpressure files.
   ```sh
   npx skills@latest add callumflack/skills --skill ralph-iteration
+  ```
+- **[`vana-consent-replay`](vana-consent-replay/SKILL.md)**. Run a fresh Vana session to verify human approval, grant-backed access to stored data, and persistence after reload.
+  ```sh
+  npx skills@latest add callumflack/skills --skill vana-consent-replay
   ```
 
 ## Code quality
@@ -128,6 +152,10 @@ Saving preserves evidence; promotion decides whether broader guidance is warrant
 - **[`learning-save`](learning-save/SKILL.md)**. Capture durable knowledge from long chats, sources, and knowledge-work threads directly into the user's established KB, or ask for a local folder when it is unavailable.
   ```sh
   npx skills@latest add callumflack/skills --skill learning-save
+  ```
+- **[`technical-research-capture`](technical-research-capture/SKILL.md)**. Clip technical posts and repositories into Obsidian, reuse existing source notes, and file wikilinks in a topic list or research hub.
+  ```sh
+  npx skills@latest add callumflack/skills --skill technical-research-capture
   ```
 - **[`interrogate-claim`](interrogate-claim/SKILL.md)**. Pressure-test a strategy note by locating its claim, level, burden, objection, and next question before responding.
   ```sh

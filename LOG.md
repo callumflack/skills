@@ -1,5 +1,11 @@
 # Worklog
 
+## 2026-11-30 — Reconcile and finish both repositories
+
+- **Authority:** Callum explicitly requested fixing all accumulated changes and leaving Skills and Agents clean and synchronized. This supersedes the earlier local-only delivery boundaries for the current accumulated work. Preserve every accepted local file; do not discard work to achieve a clean status.
+- **Cause and route:** Skills is six published commits behind while its working files already contain those releases and additional local work. Align the empty index with the published tree, fast-forward without changing working-file bytes, then verify, commit and publish the remaining additions. Publish Skills first and advance Agents' pinned Skills revision before finishing Agents.
+- **Proof boundary:** Keep exact backups until both remotes, clean worktrees, current runtime links, source bytes and replica setup are verified. Git owns final delivery state; installed-content checks own runtime parity.
+
 ## 2026-11-30 — Standalone Intent skills
 
 - **User direction:** Check installed standalone and `intent:` copies, then keep the standalone skills; the duplicate plugin adds management without a required capability.
@@ -19,6 +25,43 @@
 
 - **Scope:** Publish portable adaptations of all six Sutter Hill specialists from this Skills repository. Use Pele to render diagrams. Keep the original workflows attributed, the active harness's model and permissions in force, and the security review read-only. Package native `intent:` invocations from the same source and check upstream every other week.
 - **Delivery:** Prepare the public change from current `main` in an isolated checkout. The authoring checkout contains unrelated changes and stays under its existing ownership. Use original skill text and link to the pinned upstream definitions.
+- **Verified result:** Published `9de5e26` to Skills `main`. The isolated public installer and all six Skills.sh detail pages verify. The local skills linker and repo checks pass. Codex and the T3-bundled Codex binary list all six native skills. Claude invoked `intent:ui-designer` in a fresh session, Cursor lists all six in the plugin, Pi lists all six commands, and OpenCode resolves the shared Skills files. Pele 1.13.0 rendered the SVG fixture. The fortnightly Codex check is active and prepares review diffs when the upstream roles change.
+
+## 2026-11-25 — Retire social research capture
+
+- **Decision and scope:** Callum requested removal because manually clipping and renaming a post already takes seconds; the skill demonstrated no useful improvement. Retire the existing skill using this repository's archive convention, remove its catalogue entries and registry/runtime links, and remove the active technical-capture caller. Preserve unrelated work, source notes and the Git index. Local removal only; no commit or publication.
+- **Local result:** Archived the skill under `archive/social-research-capture/` and removed its active catalogue entries, caller and five owned links. Formatting, paragraph checks, `npm run verify` and the linker/checker pass. Direct checks confirm absence from the active source, catalogues and registry plus all four runtimes. The archive preserves the rejected work under the repository convention; it is not installed or active. No commit or publication was performed.
+
+## 2026-11-25 — Audible AFK attention
+
+- **Scope and repair:** Add the narrow `audible-attention` skill and macOS helper after exit-zero speech silently produced zero audio. Preserve task permissions; speak only when human attention is needed and continue independent work. Local delivery only, with scoped runtime links; no commit or publication.
+- **Next encounter:** The native outside-sandbox command path has a human-confirmed hearing receipt. Helper boundary checks reject empty audio and native failures; a fresh AFK request using the installed skill remains the field check for discovery and correct application.
+
+## 2026-11-24 — Social research capture refinement
+
+- **Scope:** Callum requested “Social research capture” from the named 24 November Computer History summary and its cited events. The canonical skill already exists and is linked into the runtimes; extend that owner with explicit title refinement and requested filing. Preserve all existing dirty work and the index. Local delivery only; no commit, publication, Agents pin change, new captures, or list writes.
+- **Evidence and decision:** Read the supplied summary, relevant child summaries and raw 02:50, 03:00 and 05:50 UTC events; compare the resulting source notes and agent-harness list. Keep descriptive titles, verified date disambiguation and optional existing-list filing. Record the user's prefix removal and `E6` as personal choices, not automatic capture actions. The technical capture skill retains detailed technical placement ownership.
+- **Local result:** The skill validator and paragraph checker pass. `npm run verify` passes formatting, catalogue consistency and seven link-checker regressions. `scripts/check-links.sh` passes; Codex, Claude, Cursor and Pi resolve this canonical skill through the shared registry. Validation used an already cached PyYAML package because the default Python lacks it; no package was installed. These checks establish packaging and installed discovery, not a fresh live capture. No commit or publication was performed; a new agent task will load the updated body.
+
+## 2026-11-06 — Accordion plan
+
+- Authored `accordion-plan` for short ideation and planning on request. The feedback exposed two independent requirements: remove the prose scaffolding and keep concrete examples that make the proposal intelligible. Preserve links and discuss unapproved proposals before expanding.
+
+## 2026-11-06 — Technical research capture
+
+- **Scope:** Turn the supplied Computer History segment into a local skill for clipping and filing technical sources. The authored skill owns the capture-to-list workflow and the existing social capture skill owns detailed post clipping. Preserve existing catalogue and skill edits. Delivery is local.
+- **Decision:** The recording shows two fresh clips and reuse of an existing note after inspecting the linked repository. The saved notes establish the exact titles and dated list placement. Keep filing separate from changing source processing state, personal ratings, or writing synthesis.
+
+## 2026-11-03 — Social research capture
+
+- **Scope:** Callum requested a reusable skill from the named Computer History summary and its cited events. Author `social-research-capture/` in the canonical Skills repository, update the existing catalogues, and expose it through the existing local registry and runtime links. Preserve the unrelated UI-grammar work and existing index. Local delivery only; no commit, publication, Agents pin change, or new social-source capture.
+- **Decisions:** Preserve the observed X History → individual post → Web Clipper → Obsidian loop. Selection stays with the user unless delegated. Current vault instructions own capture policy; the skill adds duplicate checks, source/context distinctions, verified destinations, and honest capture coverage. A linked repository remains a research source, not an installation instruction. The supporting reference records event IDs and separates observed behavior from recommendations.
+- **Local result:** Created the canonical skill, its recorded-workflow reference and Codex display metadata, and the two catalogue entries. The skill validator, paragraph checker and existing registry/runtime link checker pass; Codex, Claude, Cursor and Pi resolve the authored skill through the shared registry. These checks establish packaging and discovery only; the new skill has not yet been exercised on a fresh live capture.
+
+## 2026-11-03 — Approved UI learning contrasts
+
+- **Scope:** Apply the third change from the [October conversation review](obsidian://open?vault=kb-2026&file=wiki%2FHuman-agent%20learning%20across%20Homebase%20%E2%80%94%20Research%20E7%2F2026-11-02-conversation-feedback-review) locally. Extend the existing `ui-grammar` feedback case study with copy-fit versus typography override and source-attributed feedback contrasts; route to those examples from the existing skill pointer and catalogue description.
+- **Boundary:** Preserve the earlier action-feedback case and current component authority. The multi-source placement remains a historical anticipated constraint, not implementation proof. No new skill, registry, product code, installation, commit or publication is authorized. Use in a later ordinary UI task remains unobserved.
 
 ## 2026-11-02 — Complete accumulated Skills changes
 

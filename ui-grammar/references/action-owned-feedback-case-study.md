@@ -102,6 +102,17 @@ This case does not establish that every error belongs after a CTA.
 
 The portable method is to identify the causal relation, give it one owner, and promote only the reusable semantic contract. Code and the rendered interface remain the source of truth.
 
+## Further contrasts from the October corrections
+
+| Situation | Rejected variation | Accepted relationship |
+| --- | --- | --- |
+| A connection description needs to fit. | Keep the wording and reduce the shared subtitle's size or weight. | Shorten the copy while retaining the component's typography and geometry. In the accepted example, the heading already explained importing, so the ChatGPT row only needed “Memories and conversations.” |
+| One source fails in a panel containing several sources. | Put a generic error and recovery outside the rows so it is unclear which source failed. | Keep the failure and recovery attributable to that source and its action. With only one source, feedback outside its row can be unambiguous; a failure of the whole flow still belongs to the flow. |
+
+The copy contrast comes from [connections first user view — revise UI](codex://threads/01a11978-c07b-78b1-878a-2c0afd261791), 8 October 2026. The feedback-scope distinction was articulated in [Desktop data request states](codex://threads/01a12cf4-e8e0-74d0-ad19-7505c838f99a), 12 October; its multi-source placement was an anticipated constraint, not proof of a completed multi-source implementation.
+
+These examples preserve the reason for a choice, not fixed copy, dimensions or a universal error position. The current project's component and design-system owners decide the implementation. If typography itself needs redesign, resolve that at its owner rather than disguising it as a copy-fit fix.
+
 ## Knowledge belongs at the lowest authoritative owner
 
 “Put the learning at the lowest level” does not mean forcing every lesson into one repository. It means moving each claim down to the narrowest owner that can make it available without distortion:

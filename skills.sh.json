@@ -16,14 +16,20 @@
       "title": "Planning and execution",
       "description": "Turn work into bounded plans, tasks, iterations, and commits.",
       "skills": [
+        "audible-attention",
         "orchestrate-astra",
+        "orchestrate-deepseek",
+        "orchestrate-fable",
         "ask-astra",
         "pstack-codex",
+        "pstack-claude",
         "thread-homebase",
         "atomic-commit-slicing",
         "human-first-linear",
+        "accordion-plan",
         "build-loop-plan",
-        "ralph-iteration"
+        "ralph-iteration",
+        "vana-consent-replay"
       ]
     },
     {
@@ -45,6 +51,7 @@
         "so-what",
         "learning-loop",
         "learning-save",
+        "technical-research-capture",
         "interrogate-claim",
         "interrogate-idiom",
         "claim-rubric",
