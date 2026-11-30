@@ -1,5 +1,12 @@
 # Worklog
 
+## 2026-11-30 — Prune the public collection
+
+- **Accepted scope:** Callum approved the assessment's pruning: retain accordion-plan, audible-attention and ui-grammar improvements; leave the two model presets and retired social capture; remove public Pstack-Claude, technical capture and Vana replay skills. Consolidate their useful parts into personal Claude configuration, the KB capture playbook and Vana QA runbook. Correct skill claims that grant dependency-install permission.
+- **Delivery:** Publish the scoped Skills and Agents changes, update the Agents Skills pin, and verify current runtime links. Keep KB content local under its Sync owner. Vana's repository requires its normal branch/PR path. Preserve Intent source bytes and its existing heartbeat/plugin retirement.
+
+- **Applied and checked:** The catalogue now has 40 active skills. Removed all three packages and their 15 owned registry/runtime links; moved personal Claude model policy to Agents, technical capture distinctions to the KB playbook, and remaining replay distinctions to Vana's runbook. Shortened audible instructions without changing its helper or tests. The normal verify gate, six verbatim Intent checks, paragraph checks and all four runtime link checks pass. Historical site listings are separate from the current source and installer inventory.
+
 ## 2026-11-30 — Reconcile and finish both repositories
 
 - **Authority:** Callum explicitly requested fixing all accumulated changes and leaving Skills and Agents clean and synchronized. This supersedes the earlier local-only delivery boundaries for the current accumulated work. Preserve every accepted local file; do not discard work to achieve a clean status.

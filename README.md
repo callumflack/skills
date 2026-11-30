@@ -63,10 +63,6 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
   ```sh
   npx skills@latest add callumflack/skills --skill pstack-codex
   ```
-- **[`pstack-claude`](pstack-claude/SKILL.md)**. Run pstack skills in Claude Code, with the model for each pstack role set in one table.
-  ```sh
-  npx skills@latest add callumflack/skills --skill pstack-claude
-  ```
 - **[`thread-homebase`](thread-homebase/SKILL.md)**. Review and prioritise recent Codex work from one homebase thread without mistaking idle tasks for finished work.
   ```sh
   npx skills@latest add callumflack/skills --skill thread-homebase
@@ -90,10 +86,6 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
 - **[`ralph-iteration`](ralph-iteration/SKILL.md)**. Run one Ralph planning or build iteration from project prompts, requirements, plans, and backpressure files.
   ```sh
   npx skills@latest add callumflack/skills --skill ralph-iteration
-  ```
-- **[`vana-consent-replay`](vana-consent-replay/SKILL.md)**. Run a fresh Vana session to verify human approval, grant-backed access to stored data, and persistence after reload.
-  ```sh
-  npx skills@latest add callumflack/skills --skill vana-consent-replay
   ```
 
 ## Code quality
@@ -152,10 +144,6 @@ Saving preserves evidence; promotion decides whether broader guidance is warrant
 - **[`learning-save`](learning-save/SKILL.md)**. Capture durable knowledge from long chats, sources, and knowledge-work threads directly into the user's established KB, or ask for a local folder when it is unavailable.
   ```sh
   npx skills@latest add callumflack/skills --skill learning-save
-  ```
-- **[`technical-research-capture`](technical-research-capture/SKILL.md)**. Clip technical posts and repositories into Obsidian, reuse existing source notes, and file wikilinks in a topic list or research hub.
-  ```sh
-  npx skills@latest add callumflack/skills --skill technical-research-capture
   ```
 - **[`interrogate-claim`](interrogate-claim/SKILL.md)**. Pressure-test a strategy note by locating its claim, level, burden, objection, and next question before responding.
   ```sh

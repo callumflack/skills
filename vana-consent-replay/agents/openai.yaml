@@ -1,4 +1,0 @@
-interface:
-  display_name: "Vana consent replay"
-  short_description: "Verify fresh Vana approval, access, and reload"
-  default_prompt: "Use $vana-consent-replay to validate fresh approval, grant-backed access to stored Readwise highlights, and persistence after reload."

@@ -22,14 +22,12 @@
         "orchestrate-fable",
         "ask-astra",
         "pstack-codex",
-        "pstack-claude",
         "thread-homebase",
         "atomic-commit-slicing",
         "human-first-linear",
         "accordion-plan",
         "build-loop-plan",
-        "ralph-iteration",
-        "vana-consent-replay"
+        "ralph-iteration"
       ]
     },
     {
@@ -51,7 +49,6 @@
         "so-what",
         "learning-loop",
         "learning-save",
-        "technical-research-capture",
         "interrogate-claim",
         "interrogate-idiom",
         "claim-rubric",
