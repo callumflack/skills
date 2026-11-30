@@ -1,5 +1,13 @@
 # Worklog
 
+## 2026-11-30 — Verbatim Intent imports
+
+- **Correction and authority:** Callum explicitly requires every file in `sutterhill/intent-specialists` verbatim as an installable `intent-*` skill and authorizes publishing the repair. This supersedes the 27 November adaptations, including Pele substitution and rewritten role instructions.
+- **Contract:** Preserve each complete upstream file byte for byte in its skill's `references/` directory. Generate `SKILL.md` by changing only the frontmatter `name` required by the installer. Preserve every other byte, including descriptions, model/tool metadata, formatting and final newlines. Keep upstream ownership separate from the repository's MIT license.
+- **Repair:** Work from the current remote default branch in this isolated checkout; preserve the dirty authoring checkout. Add pinned source hashes and check working files, the staged commit and generated plugin against them. Change the existing Friday check to prepare verbatim imports rather than adaptations; keep its acceptance boundary.
+- **Verified locally:** All six complete originals match upstream bytes; generated skills change only the frontmatter name. The old published UI rewrite is rejected. Formatting, catalogue, source checks, four regression cases and seven linker tests pass; staged source checking passes. Canonical sources and Codex, Claude and Cursor plugin registrations are updated to 1.0.1. The existing Friday automation now prepares verbatim imports and retains explicit acceptance before future publication.
+- **Proof boundary:** Public availability is established by the repository's isolated publication refresh and the six public detail pages after pushing. The broad local link checker also reports an unrelated existing non-symlink at `~/.codex/skills/stately`; preserve it. Verify the six Intent runtime paths directly rather than changing that separate owner.
+
 ## 2026-11-27 — Intent specialist skills
 
 - **Scope:** Publish portable adaptations of all six Sutter Hill specialists from this Skills repository. Use Pele to render diagrams. Keep the original workflows attributed, the active harness's model and permissions in force, and the security review read-only. Package native `intent:` invocations from the same source and check upstream every other week.

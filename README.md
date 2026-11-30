@@ -179,7 +179,7 @@ Work through experience and friction to understand what is happening before deci
 
 ## Intent specialists
 
-Portable adaptations of six [Sutter Hill Intent specialists](https://github.com/sutterhill/intent-specialists). The [plugin setup](scripts/README.md#intent-plugin) exposes the same skills under `intent:` in plugin-capable harnesses.
+All six [Sutter Hill Intent specialist files](https://github.com/sutterhill/intent-specialists), imported verbatim. Only the frontmatter `name` changes for `intent-*` installation; each skill also includes the complete byte-for-byte original in `references/`. The [source check](scripts/README.md#intent-source-updates) enforces this. The [plugin setup](scripts/README.md#intent-plugin) exposes the same skills under `intent:` in plugin-capable harnesses.
 
 - **[`intent-lead`](intent-lead/SKILL.md)**. Coordinate a shared spec, bounded assignments, and integrated verification.
   ```sh
@@ -189,11 +189,11 @@ Portable adaptations of six [Sutter Hill Intent specialists](https://github.com/
   ```sh
   npx skills@latest add callumflack/skills --skill intent-dev-bro
   ```
-- **[`intent-diagram-maker`](intent-diagram-maker/SKILL.md)**. Render a system, flow, or plan as a diagram with Pele.
+- **[`intent-diagram-maker`](intent-diagram-maker/SKILL.md)**. The original Intent Diagram Maker, including its interactive canvas tools.
   ```sh
   npx skills@latest add callumflack/skills --skill intent-diagram-maker
   ```
-- **[`intent-ui-designer`](intent-ui-designer/SKILL.md)**. Review an interface decision using Luke Wroblewski’s published work.
+- **[`intent-ui-designer`](intent-ui-designer/SKILL.md)**. The original Ask LukeW agent, including its search API, source rules and first-person voice.
   ```sh
   npx skills@latest add callumflack/skills --skill intent-ui-designer
   ```
@@ -201,7 +201,7 @@ Portable adaptations of six [Sutter Hill Intent specialists](https://github.com/
   ```sh
   npx skills@latest add callumflack/skills --skill intent-state-machine-auditor
   ```
-- **[`intent-security-review`](intent-security-review/SKILL.md)**. Review authorized source code for security defects and recommend repairs.
+- **[`intent-security-review`](intent-security-review/SKILL.md)**. The original Vulnerability Scanner, including exploit-chain and reporting instructions.
   ```sh
   npx skills@latest add callumflack/skills --skill intent-security-review
   ```
@@ -214,7 +214,7 @@ Retired or uncertain bodies live in [`archive`](archive/README.md). They are ret
 
 Original skills are MIT licensed unless a skill says otherwise.
 
-The Intent specialist skills are original MIT-licensed adaptations. Each skill includes a source notice and links to the upstream work.
+The Intent specialists are verbatim upstream imports, with only installer-facing names changed. Each skill's notice records the original file, pinned revision and SHA-256. The upstream repository declares no license at that revision; this repository's MIT license does not cover the imports.
 
 [`cognitive-load`](cognitive-load/SKILL.md) is adapted from Artem Zakirullin's [`cognitive-load`](https://github.com/zakirullin/cognitive-load) prompt and is published with CC-BY-4.0 attribution.
 

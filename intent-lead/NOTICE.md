@@ -1,3 +1,5 @@
 # Source notice
 
-This skill is an original portable workflow inspired by Sutter Hill’s [lead](https://github.com/sutterhill/intent-specialists/blob/main/lead.md). The [collection manifest](https://github.com/callumflack/skills/blob/main/scripts/intent-specialists.json) records the upstream revision used for the adaptation. The MIT license covers this skill’s original text. The upstream specialist text is linked to its original repository.
+Imported verbatim from [Sutter Hill's lead.md](https://github.com/sutterhill/intent-specialists/blob/9f74464c9c2f658bbcb0ad6e8c4e12572e1ece79/lead.md). The complete original is [references/lead.md](references/lead.md); SHA-256: `eab2fca4949f1eab85615dac02aaec2581bbabed21c18f59b4867473a474272b`. Only the frontmatter `name` changes in `SKILL.md` to expose `intent-lead`. All other bytes are preserved.
+
+The upstream repository declares no license at this revision. These imported files remain upstream material and are excluded from this repository's default MIT license. This notice grants no additional upstream rights.

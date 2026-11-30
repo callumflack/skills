@@ -10,19 +10,18 @@ import {
 } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { verifyIntentSources } from "./intent-source.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const catalog = JSON.parse(
-  readFileSync(new URL("./intent-specialists.json", import.meta.url), "utf8"),
-);
+const catalog = verifyIntentSources(root);
 const pluginName = "intent";
 const marketplaceName = "callum-intent";
-const description = "Portable adaptations of the Intent specialists.";
+const description =
+  "Verbatim Sutter Hill Intent specialists, packaged as skills.";
 const plugin = {
   name: pluginName,
   version: catalog.version,
   description,
-  license: "MIT",
   author: { name: "Callum Flack" },
 };
 const args = process.argv.slice(2);
@@ -85,7 +84,7 @@ try {
   cpSync(join(root, "LICENSE"), join(bundle, "LICENSE"));
   writeFileSync(
     join(bundle, "README.md"),
-    "# Intent specialist skills\n\nUse one of six portable specialists to coordinate work, implement a change, draw a diagram with Pele, review an interface, audit a state machine, or review code security. Select a skill from the intent plugin in your harness. See the [source and setup guide](https://github.com/callumflack/skills/blob/main/scripts/README.md#intent-plugin).\n",
+    "# Intent specialist skills\n\nThese six Sutter Hill specialists preserve the upstream prompts verbatim. Only each skill's frontmatter name changes for plugin discovery. The original tools, model metadata, voice, workflows and formatting remain intact. Each skill includes its exact upstream file and a source notice; the imported text is excluded from the repository's MIT license. See the [source and setup guide](https://github.com/callumflack/skills/blob/main/scripts/README.md#intent-plugin).\n",
   );
 
   writeJson(stage, ".agents/plugins/marketplace.json", {

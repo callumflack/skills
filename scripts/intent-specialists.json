@@ -1,7 +1,7 @@
 {
   "upstream": "https://github.com/sutterhill/intent-specialists",
   "revision": "9f74464c9c2f658bbcb0ad6e8c4e12572e1ece79",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "specialists": {
     "lead": "lead.md",
     "dev-bro": "dev-bro.md",
@@ -9,5 +9,13 @@
     "ui-designer": "lukew-interface-designer.md",
     "state-machine-auditor": "state-machine-auditor.md",
     "security-review": "vulnerability-scanner.md"
+  },
+  "sha256": {
+    "lead.md": "eab2fca4949f1eab85615dac02aaec2581bbabed21c18f59b4867473a474272b",
+    "dev-bro.md": "395d8b40e0acba54612d4aaf8c1c23ec0ee05b200609ef2f70731351cdd5229c",
+    "diagram-maker.md": "020fe271c09ea1a170de989e18b4f645c6f9ccbceb01acbcdb4171bb56a2a08d",
+    "lukew-interface-designer.md": "64527dabb9e3dfc359276585266680f723cfbf3618f48ea2d01fb96d128a4fcd",
+    "state-machine-auditor.md": "03e6b8d45c37ae5b5e46b9e1a4556bdb094d1f50fae6b4636d692c10a486e39b",
+    "vulnerability-scanner.md": "5050fd5f12591deb00c6e88e3b3bd72ed0e7620b87cb548e0cbf682e1231dc81"
   }
 }

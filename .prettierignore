@@ -1,3 +1,7 @@
 # Preserve the imported product-description source byte for byte.
 product-description/SKILL.md
 product-description/references/
+
+# Preserve verbatim Intent imports, including upstream formatting.
+intent-*/SKILL.md
+intent-*/references/

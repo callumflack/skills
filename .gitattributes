@@ -1,0 +1,3 @@
+# Verbatim upstream imports intentionally preserve their original whitespace.
+intent-*/SKILL.md -whitespace
+intent-*/references/*.md -whitespace

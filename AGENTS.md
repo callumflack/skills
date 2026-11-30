@@ -22,6 +22,8 @@ When adding, updating, renaming, retiring, or verifying publication of a skill, 
 - Adapted third-party skills need a `NOTICE.md` plus a README license line. See `cognitive-load/`.
 - Optional Codex UI: `agents/openai.yaml`. See `ui-grammar/agents/openai.yaml`.
 
+The `intent-*` skills are verbatim upstream imports. Follow [Intent source updates](scripts/README.md#intent-source-updates): use the importer, preserve every upstream byte except the installer-facing frontmatter `name`, and run `npm run intent:check`. Do not summarize, improve, adapt tools, remove metadata, or relicense these prompts. This requirement supersedes the earlier portable adaptations.
+
 ## Local authoring
 
 This checkout is the canonical source for Callum-authored skills. On Callum's machine, `scripts/link-skills.sh` links them into the global registry and agent runtimes. Do not install or update this repository with `npx skills`; use `npx skills` only for external skills.

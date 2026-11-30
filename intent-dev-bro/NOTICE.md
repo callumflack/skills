@@ -1,3 +1,5 @@
 # Source notice
 
-This skill is an original portable workflow inspired by Sutter Hill’s [dev bro](https://github.com/sutterhill/intent-specialists/blob/main/dev-bro.md). The [collection manifest](https://github.com/callumflack/skills/blob/main/scripts/intent-specialists.json) records the upstream revision used for the adaptation. The MIT license covers this skill’s original text. The upstream specialist text is linked to its original repository.
+Imported verbatim from [Sutter Hill's dev-bro.md](https://github.com/sutterhill/intent-specialists/blob/9f74464c9c2f658bbcb0ad6e8c4e12572e1ece79/dev-bro.md). The complete original is [references/dev-bro.md](references/dev-bro.md); SHA-256: `395d8b40e0acba54612d4aaf8c1c23ec0ee05b200609ef2f70731351cdd5229c`. Only the frontmatter `name` changes in `SKILL.md` to expose `intent-dev-bro`. All other bytes are preserved.
+
+The upstream repository declares no license at this revision. These imported files remain upstream material and are excluded from this repository's default MIT license. This notice grants no additional upstream rights.
