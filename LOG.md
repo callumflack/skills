@@ -1,5 +1,12 @@
 # Worklog
 
+## 2026-11-30 — Standalone Intent skills
+
+- **User direction:** Check installed standalone and `intent:` copies, then keep the standalone skills; the duplicate plugin adds management without a required capability.
+- **Observed before removal:** All six standalone prompts and preserved originals match through the shared registry, Codex, Claude, Cursor and Pi paths. Active plugin 1.0.1 copies also match; unused 1.0.0 source/cache copies still contain the superseded rewrites.
+- **Resolved installation:** Removed the Intent registrations and marketplaces in Codex and Claude, the Cursor local plugin and all old Intent plugin caches/source bundles. Fresh Codex and T3 CLI discovery list exactly six standalone `intent-*` skills from the canonical Skills checkout. OpenCode's project-context API returns all six canonical prompt bodies. The five standalone registry/runtime paths retain matching prompts and originals.
+- **Owning repair:** Remove the obsolete plugin builder, version field and setup recipe. The canonical six skills, source importer and byte checks remain. The existing Friday heartbeat stays in its original owning chat and follows standalone-only verbatim updates with explicit acceptance before future publication. Preserve unrelated dirty work; the broad link check's separate `stately` conflict remains outside this change.
+
 ## 2026-11-30 — Verbatim Intent imports
 
 - **Correction and authority:** Callum explicitly requires every file in `sutterhill/intent-specialists` verbatim as an installable `intent-*` skill and authorizes publishing the repair. This supersedes the 27 November adaptations, including Pele substitution and rewritten role instructions.

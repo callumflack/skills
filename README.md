@@ -179,7 +179,7 @@ Work through experience and friction to understand what is happening before deci
 
 ## Intent specialists
 
-All six [Sutter Hill Intent specialist files](https://github.com/sutterhill/intent-specialists), imported verbatim. Only the frontmatter `name` changes for `intent-*` installation; each skill also includes the complete byte-for-byte original in `references/`. The [source check](scripts/README.md#intent-source-updates) enforces this. The [plugin setup](scripts/README.md#intent-plugin) exposes the same skills under `intent:` in plugin-capable harnesses.
+All six [Sutter Hill Intent specialist files](https://github.com/sutterhill/intent-specialists), imported verbatim as standalone skills. Only the frontmatter `name` changes for `intent-*` installation; each skill also includes the complete byte-for-byte original in `references/`. The [source check](scripts/README.md#intent-source-updates) enforces this. No plugin is required.
 
 - **[`intent-lead`](intent-lead/SKILL.md)**. Coordinate a shared spec, bounded assignments, and integrated verification.
   ```sh

@@ -53,21 +53,13 @@ skills.sh is an install-driven catalogue, not a live GitHub directory listing. I
 
 Refresh behaviour and caching: [skills.sh customization documentation](https://www.skills.sh/docs/customize#when-changes-appear).
 
-## Intent plugin
+## Intent skills
 
-The six top-level `intent-*` directories contain verbatim upstream imports. The [collection manifest](intent-specialists.json) maps every upstream file to an installable skill and pins the revision and SHA-256 hashes. Each `references/` file is byte-for-byte upstream; `SKILL.md` changes only the frontmatter `name`. The builder verifies these bytes before giving the same prompts unprefixed names inside a plugin called `intent`.
+The six top-level `intent-*` directories contain verbatim upstream imports. The [collection manifest](intent-specialists.json) maps every upstream file to an installable skill and pins the revision and SHA-256 hashes. Each `references/` file is byte-for-byte upstream; `SKILL.md` changes only the frontmatter `name`.
 
-Build to a new, persistent directory. Keep that directory available while a plugin manager refers to it.
+Use the normal local linker for Codex, Claude Code, Cursor and Pi; OpenCode reads the shared registry and T3 uses its underlying agent's discovery. Public consumers install the standalone skills with the commands in the root README. The former `intent:` plugin was a duplicate copy with a different namespace; it is retired. Do not rebuild or reinstall it.
 
-```sh
-node scripts/build-intent-plugin.mjs "$HOME/.local/share/callum-intent/1.0.1"
-codex plugin marketplace add "$HOME/.local/share/callum-intent/1.0.1"
-codex plugin add intent@callum-intent
-claude plugin marketplace add "$HOME/.local/share/callum-intent/1.0.1"
-claude plugin install intent@callum-intent --scope user
-```
-
-In a fresh session select `intent:ui-designer` in Codex or run `/intent:ui-designer` in Claude Code. T3 uses the integration of its underlying CLI. For Cursor, copy the generated `intent/` directory into `~/.cursor/plugins/local/intent` and confirm that Cursor lists its skills. Pi and OpenCode can use the portable `intent-ui-designer` skill through the regular skill install or local linker.
+Use names such as `intent-ui-designer` in every harness. Start a fresh agent session after source changes or plugin removal so it loads the current skill inventory.
 
 ### Intent source updates
 
@@ -80,4 +72,4 @@ node scripts/import-intent-specialists.mjs /path/to/intent-specialists
 npm run intent:check
 ```
 
-The importer reads committed Git bytes and refuses to omit added, renamed or removed upstream files. Update the manifest's mapping deliberately when its inventory changes. Bump the plugin version, build into a new directory, then repoint existing host marketplaces. The regular `npm run verify`, pre-commit check of staged files, and plugin builder reject any changes beyond the frontmatter name. The formatter excludes imported files. Tests demonstrate that a rewritten prompt, edited original or rewritten staged snapshot fails.
+The importer reads committed Git bytes and refuses to omit added, renamed or removed upstream files. Update the manifest's mapping deliberately when its inventory changes. The regular `npm run verify` and pre-commit check of staged files reject any changes beyond the frontmatter name. The formatter excludes imported files. Tests demonstrate that a rewritten prompt, edited original or rewritten staged snapshot fails.

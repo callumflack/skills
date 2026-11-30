@@ -1,7 +1,6 @@
 {
   "upstream": "https://github.com/sutterhill/intent-specialists",
   "revision": "9f74464c9c2f658bbcb0ad6e8c4e12572e1ece79",
-  "version": "1.0.1",
   "specialists": {
     "lead": "lead.md",
     "dev-bro": "dev-bro.md",
