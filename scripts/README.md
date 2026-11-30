@@ -49,7 +49,9 @@ This isolated install is an exception for publication verification. Continue to 
 
 6. After a successful refresh, open the public page and each changed skill's page. Check the visible grouping and content against the pushed source. Report publication separately from Git delivery. If caching delays the update, leave website verification pending with the page URL, pushed commit, observed mismatch, and next check; do not call it verified.
 
-skills.sh is an install-driven catalogue, not a live GitHub directory listing. Its repo page lists skills it has seen, so do not assume retiring a source removes historical entries. `skills.sh.json` controls grouping, not deletion. Report historical listings separately from a failed refresh and use the site's supported removal mechanism if one is available; do not invent one.
+skills.sh is an install-driven catalogue, not a live GitHub directory listing. Its repo page lists skills it has seen, so do not assume retiring a source removes historical entries. `skills.sh.json` controls grouping, not deletion. Report historical listings separately from a failed refresh.
+
+Retirement is complete when the skill is archived, removed from the active catalogue, config and runtimes, and the checks pass. Historical skills.sh entries under “Other skills” do not block completion. Pursue delisting only when Callum explicitly requests it.
 
 Refresh behaviour and caching: [skills.sh customization documentation](https://www.skills.sh/docs/customize#when-changes-appear).
 
