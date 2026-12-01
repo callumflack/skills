@@ -20,6 +20,7 @@ const runtimes = [
   ".codex/skills",
   ".cursor/skills",
   ".pi/agent/skills",
+  ".gemini/config/skills",
 ];
 function fixture(t) {
   const home = mkdtempSync(join(tmpdir(), "skill links test "));

@@ -5,6 +5,11 @@
 - **Scope:** Rename `setup-intent` to `intent-setup` (`<namespace>-setup` convention), remove `~/.claude/rules/intent-models.md`, and rewrite `intent-setup/SKILL.md` as a single preferred-model lookup table (with optional T3 `t3_thread_configure` switching when asked) rather than generating per-harness rule files or subagent wrappers.
 - **Verified locally:** Removed `~/.claude/rules/intent-models.md` and the six `setup-intent` links, and linked `intent-setup` across `~/.agents/skills`, Claude, Codex, Cursor, Pi, and Antigravity (`41 authored; 243 registry skills`). `npm run verify`, link checks, and paragraph checks pass.
 
+## 2026-12-01 — Link global skills for Antigravity
+
+- **Scope:** Fan `~/.agents/skills` out to `~/.gemini/config/skills` in `scripts/link-skills.sh`, `scripts/check-links.sh`, `scripts/check-links.test.mjs`, and `scripts/README.md` so Antigravity and T3 Code's Antigravity provider discover authored and external skills. Local delivery; preserve unrelated uncommitted work in `agents`.
+- **Verified locally:** `scripts/link-skills.sh` linked 40 authored and 242 registry skills across Claude, Codex, Cursor, Pi, and Antigravity (`~/.gemini/config/skills`). `npm run verify` and paragraph checks pass. Live Antigravity session reload in T3 Code requires restarting the agent session or opening a new thread so T3 links `~/.gemini/config/skills` into the provider profile; `~/.gemini/AGENTS.md` and `agents/scripts/setup.js` remain separate in `agents`.
+
 ## 2026-12-01 — Intent skills inherit the current model
 
 - **Accepted contract:** Callum explicitly requested all six Intent skills inherit the current chat model, with byte-for-byte upstream originals and prompt bodies preserved. The installed frontmatter changes only the installable `name` and removes `codingAgent` and `model`, including an empty model value. No fixed Fable model or additional preference file is needed.

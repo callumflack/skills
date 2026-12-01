@@ -4,8 +4,8 @@ set -euo pipefail
 # Maintainer-only local skill setup.
 #
 # This repository owns authored skill bodies. ~/.agents/skills is the canonical
-# local registry for authored and external skills. Claude, Codex, Cursor, and Pi
-# receive per-skill links to that registry.
+# local registry for authored and external skills. Claude, Codex, Cursor, Pi,
+# and Antigravity receive per-skill links to that registry.
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 REGISTRY="$HOME/.agents/skills"
@@ -14,6 +14,7 @@ DESTS=(
   "$HOME/.codex/skills"
   "$HOME/.cursor/skills"
   "$HOME/.pi/agent/skills"
+  "$HOME/.gemini/config/skills"
 )
 
 names=()

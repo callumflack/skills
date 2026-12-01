@@ -16,10 +16,11 @@ this repo/<authored-skill>
           ├─ ~/.claude/skills/<skill>
           ├─ ~/.codex/skills/<skill>
           ├─ ~/.cursor/skills/<skill>
-          └─ ~/.pi/agent/skills/<skill>
+          ├─ ~/.pi/agent/skills/<skill>
+          └─ ~/.gemini/config/skills/<skill>
 ```
 
-The script first links this repository's skills into `~/.agents/skills`. It then links every skill in that registry—including external skills—into Claude Code, Codex, Cursor, and Pi. If a same-name real file or directory would be replaced, it stops before changing links and preserves that entry.
+The script first links this repository's skills into `~/.agents/skills`. It then links every skill in that registry—including external skills—into Claude Code, Codex, Cursor, Pi, and Antigravity. If a same-name real file or directory would be replaced, it stops before changing links and preserves that entry.
 
 Pi needs these individual links because its shared-directory discovery respects the registry’s ignore rules. Runtime-only entries such as Pi-only skills are preserved; a same-name real entry remains a conflict requiring an ownership decision.
 
@@ -59,7 +60,7 @@ Refresh behaviour and caching: [skills.sh customization documentation](https://w
 
 The six imported `intent-*` specialist directories in the [collection manifest](intent-specialists.json) contain verbatim upstream imports (`intent-setup` is an authored companion skill). The manifest maps every upstream file to an installable skill and pins the revision and SHA-256 hashes. Each `references/` file is byte-for-byte upstream; `SKILL.md` changes the frontmatter `name` and removes the upstream `codingAgent` and `model` fields.
 
-Use the normal local linker for Codex, Claude Code, Cursor and Pi; OpenCode reads the shared registry and T3 uses its underlying agent's discovery. Public consumers install the standalone skills with the commands in the root README. The former `intent:` plugin was a duplicate copy with a different namespace; it is retired. Do not rebuild or reinstall it.
+Use the normal local linker for Codex, Claude Code, Cursor, Pi, and Antigravity; OpenCode reads the shared registry and T3 uses its underlying agent's discovery. Public consumers install the standalone skills with the commands in the root README. The former `intent:` plugin was a duplicate copy with a different namespace; it is retired. Do not rebuild or reinstall it.
 
 Choose the model in your current chat or CLI, then invoke the skill normally. For example, select Fable and run `/intent-ui-designer`; the skill no longer selects another model.
 
