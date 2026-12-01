@@ -18,11 +18,12 @@ Do not copy a skill's workflow into this file. Load the skill.
 When adding, updating, renaming, retiring, or verifying publication of a skill, follow [Skill publication](scripts/README.md#skill-publication). Keep README, `skills.sh.json`, and runtime links aligned; `npm run verify` is the completion gate. A push alone does not verify skills.sh publication.
 
 - Frontmatter requires `name` and `description`. Description is third person, WHAT + WHEN, with trigger terms. Installers and agents use that string to decide whether to load the skill.
+- Name setup skills for a skill stack `<namespace>-setup` so they group with their stack (for example `intent-setup`, `pstack-setup`).
 - Procedure lives in `SKILL.md`. Bulky reference goes in `references/` and is linked one level deep.
 - Adapted third-party skills need a `NOTICE.md` plus a README license line. See `cognitive-load/`.
 - Optional Codex UI: `agents/openai.yaml`. See `ui-grammar/agents/openai.yaml`.
 
-The `intent-*` skills are verbatim upstream imports, installed as standalone skills. Follow [Intent source updates](scripts/README.md#intent-source-updates): use the importer, preserve every upstream byte except changing the installer-facing frontmatter `name` and removing the upstream `codingAgent` and `model` fields so every skill inherits the current chat model, and run `npm run intent:check`. Do not summarize, improve, adapt tools, remove other metadata, relicense these prompts, or recreate an Intent plugin. This requirement supersedes the earlier portable adaptations and plugin setup.
+The six imported `intent-*` specialist skills (`scripts/intent-specialists.json`) are verbatim upstream imports, installed as standalone skills; `intent-setup` is Callum-authored. Follow [Intent source updates](scripts/README.md#intent-source-updates): use the importer, preserve every upstream byte except changing the installer-facing frontmatter `name` and removing the upstream `codingAgent` and `model` fields so every skill inherits the current chat model, and run `npm run intent:check`. Do not summarize, improve, adapt tools, remove other metadata, relicense these prompts, or recreate an Intent plugin. This requirement supersedes the earlier portable adaptations and plugin setup.
 
 ## Local authoring
 

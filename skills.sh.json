@@ -71,7 +71,8 @@
         "intent-diagram-maker",
         "intent-ui-designer",
         "intent-state-machine-auditor",
-        "intent-security-review"
+        "intent-security-review",
+        "intent-setup"
       ]
     }
   ]

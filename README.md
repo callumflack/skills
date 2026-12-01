@@ -221,6 +221,10 @@ All six [Sutter Hill Intent specialist files](https://github.com/sutterhill/inte
   ```sh
   npx skills@latest add callumflack/skills --skill intent-security-review
   ```
+- **[`intent-setup`](intent-setup/SKILL.md)**. Look up preferred models for the six Intent specialists (alongside Sutter Hill's stripped originals) before selecting your chat model, with no per-harness rule files.
+  ```sh
+  npx skills@latest add callumflack/skills --skill intent-setup
+  ```
 
 ## Archive
 

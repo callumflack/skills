@@ -1,5 +1,10 @@
 # Worklog
 
+## 2026-12-01 — Rename setup-intent to intent-setup and simplify to model lookup
+
+- **Scope:** Rename `setup-intent` to `intent-setup` (`<namespace>-setup` convention), remove `~/.claude/rules/intent-models.md`, and rewrite `intent-setup/SKILL.md` as a single preferred-model lookup table (with optional T3 `t3_thread_configure` switching when asked) rather than generating per-harness rule files or subagent wrappers.
+- **Verified locally:** Removed `~/.claude/rules/intent-models.md` and the six `setup-intent` links, and linked `intent-setup` across `~/.agents/skills`, Claude, Codex, Cursor, Pi, and Antigravity (`41 authored; 243 registry skills`). `npm run verify`, link checks, and paragraph checks pass.
+
 ## 2026-12-01 — Intent skills inherit the current model
 
 - **Accepted contract:** Callum explicitly requested all six Intent skills inherit the current chat model, with byte-for-byte upstream originals and prompt bodies preserved. The installed frontmatter changes only the installable `name` and removes `codingAgent` and `model`, including an empty model value. No fixed Fable model or additional preference file is needed.

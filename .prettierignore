@@ -5,3 +5,5 @@ product-description/references/
 # Preserve verbatim Intent imports, including upstream formatting.
 intent-*/SKILL.md
 intent-*/references/
+!intent-setup/SKILL.md
+!intent-setup/references/

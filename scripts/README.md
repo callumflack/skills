@@ -57,7 +57,7 @@ Refresh behaviour and caching: [skills.sh customization documentation](https://w
 
 ## Intent skills
 
-The six top-level `intent-*` directories contain verbatim upstream imports. The [collection manifest](intent-specialists.json) maps every upstream file to an installable skill and pins the revision and SHA-256 hashes. Each `references/` file is byte-for-byte upstream; `SKILL.md` changes the frontmatter `name` and removes the upstream `codingAgent` and `model` fields.
+The six imported `intent-*` specialist directories in the [collection manifest](intent-specialists.json) contain verbatim upstream imports (`intent-setup` is an authored companion skill). The manifest maps every upstream file to an installable skill and pins the revision and SHA-256 hashes. Each `references/` file is byte-for-byte upstream; `SKILL.md` changes the frontmatter `name` and removes the upstream `codingAgent` and `model` fields.
 
 Use the normal local linker for Codex, Claude Code, Cursor and Pi; OpenCode reads the shared registry and T3 uses its underlying agent's discovery. Public consumers install the standalone skills with the commands in the root README. The former `intent:` plugin was a duplicate copy with a different namespace; it is retired. Do not rebuild or reinstall it.
 
