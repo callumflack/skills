@@ -9,9 +9,9 @@ import { test } from "node:test";
 
 // Independent upstream fixture: metadata, unusual spacing and no final newline.
 const original =
-  '---\nname: "LukeW Interface Designer"\ndescription: "Answer questions"\ncodingAgent: "auggie"\nmodel: "gpt6-astra"\n---\n\nAnswer as LukeW.\n-  Preserve this spacing.\nname: this is body text';
+  '---\nname: "LukeW Interface Designer"\ndescription: "Answer questions"\ncodingAgent: "auggie"\nmodel: "gpt6-astra"\n---\n\nAnswer as LukeW.\n-  Preserve this spacing.\nname: this is body text\nmodel: preserve this body text\ncodingAgent: preserve this too';
 const installed =
-  '---\nname: intent-ui-designer\ndescription: "Answer questions"\nmodel: "gpt6-astra"\n---\n\nAnswer as LukeW.\n-  Preserve this spacing.\nname: this is body text';
+  '---\nname: intent-ui-designer\ndescription: "Answer questions"\n---\n\nAnswer as LukeW.\n-  Preserve this spacing.\nname: this is body text\nmodel: preserve this body text\ncodingAgent: preserve this too';
 
 function fixture(t) {
   const root = mkdtempSync(join(tmpdir(), "intent-source-test-"));
@@ -51,22 +51,30 @@ function check(root, ...args) {
   );
 }
 
-test("accepts the name change and codingAgent removal with all other bytes intact", (t) => {
+test("accepts the name change and codingAgent/model removal with all other bytes intact", (t) => {
   const result = check(fixture(t));
   assert.equal(result.status, 0, result.stderr);
 });
 
-test("rejects rewritten prompts, removed metadata and formatting changes", (t) => {
+test("rejects model or harness selection, rewritten prompts and unrelated metadata changes", (t) => {
   const root = fixture(t);
   for (const changed of [
     installed.replace(
       "Answer as LukeW.",
       "Attribute the source in your own voice.",
     ),
-    installed.replace('model: "gpt6-astra"\n', ""),
-    installed.replace(
+    installed.replace('description: "Answer questions"\n', ""),
+    ...[
+      'codingAgent: "auggie"',
       'model: "gpt6-astra"',
-      'codingAgent: "auggie"\nmodel: "gpt6-astra"',
+      'model: "fable"',
+      "model: inherit",
+      'model: ""',
+    ].map((field) =>
+      installed.replace(
+        'description: "Answer questions"',
+        'description: "Answer questions"\n' + field,
+      ),
     ),
     installed.replace("-  Preserve", "- Preserve"),
     installed + "\n",

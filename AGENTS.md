@@ -22,7 +22,7 @@ When adding, updating, renaming, retiring, or verifying publication of a skill, 
 - Adapted third-party skills need a `NOTICE.md` plus a README license line. See `cognitive-load/`.
 - Optional Codex UI: `agents/openai.yaml`. See `ui-grammar/agents/openai.yaml`.
 
-The `intent-*` skills are verbatim upstream imports, installed as standalone skills. Follow [Intent source updates](scripts/README.md#intent-source-updates): use the importer, preserve every upstream byte except changing the installer-facing frontmatter `name` and removing the upstream `codingAgent` field, and run `npm run intent:check`. Do not summarize, improve, adapt tools, remove other metadata, relicense these prompts, or recreate an Intent plugin. This requirement supersedes the earlier portable adaptations and plugin setup.
+The `intent-*` skills are verbatim upstream imports, installed as standalone skills. Follow [Intent source updates](scripts/README.md#intent-source-updates): use the importer, preserve every upstream byte except changing the installer-facing frontmatter `name` and removing the upstream `codingAgent` and `model` fields so every skill inherits the current chat model, and run `npm run intent:check`. Do not summarize, improve, adapt tools, remove other metadata, relicense these prompts, or recreate an Intent plugin. This requirement supersedes the earlier portable adaptations and plugin setup.
 
 ## Local authoring
 

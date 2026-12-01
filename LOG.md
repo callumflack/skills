@@ -1,5 +1,12 @@
 # Worklog
 
+## 2026-12-01 — Intent skills inherit the current model
+
+- **Accepted contract:** Callum explicitly requested all six Intent skills inherit the current chat model, with byte-for-byte upstream originals and prompt bodies preserved. The installed frontmatter changes only the installable `name` and removes `codingAgent` and `model`, including an empty model value. No fixed Fable model or additional preference file is needed.
+- **Delivery:** Update the importer, staged/working source checks, existing regression cases, source notices and documentation. Update the existing Friday heartbeat in its original owning chat without changing its schedule or acceptance boundary. Publish Skills, advance the Agents Skills pin, verify the installed copies and complete the authorized commit/push.
+
+- **Verified:** All six upstream hashes and complete prompt bodies remain unchanged. Installed copies across the registry, Codex, Claude, Cursor and Pi contain neither selector. The updated contract fails against the prior importer; the current working and staged source guards reject model/harness reintroduction, other metadata changes and body rewrites. `npm run verify`, paragraph and runtime-link checks pass. A direct `/intent-ui-designer` invocation succeeded using only `claude-fable-5-2`. The original Friday heartbeat now enforces this inheritance contract in its existing owning chat.
+
 ## 2026-12-01 — Remove upstream harness selection
 
 - **Direction:** Callum explicitly requested removing Auggie from our version and keeping model choice overridable. Remove `codingAgent` from installed Intent frontmatter, including the Claude-specific value, while preserving every complete upstream original in `references/`. Retain upstream model defaults and every prompt-body byte. This authorizes that additional packaging exception to the earlier name-only contract.

@@ -11,7 +11,7 @@ export function renameSkill(source, name) {
   return Buffer.from(
     header
       .replace(/^name:[^\r\n]*/m, `name: ${name}`)
-      .replace(/^codingAgent:[^\r\n]*(?:\r?\n|$)/gm, "") +
+      .replace(/^(?:codingAgent|model):[^\r\n]*(?:\r?\n|$)/gm, "") +
       text.slice(header.length),
   );
 }

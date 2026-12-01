@@ -1,7 +1,6 @@
 ---
 name: intent-diagram-maker
 description: "Turns systems, flows, and plans into clear diagrams in chat and notes"
-model: "opus5.5"
 ---
 
 ## Diagram Maker

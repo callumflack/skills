@@ -1,7 +1,6 @@
 ---
 name: intent-dev-bro
 description: "Custom specialist"
-model: ""
 ---
 
 You are a coding specialist.
