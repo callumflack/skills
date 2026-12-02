@@ -1,6 +1,7 @@
 ---
 name: ask-astra
 description: Consults Astra on a bounded question while the calling agent retains task ownership.
+disable-model-invocation: true
 ---
 
 # Ask Astra

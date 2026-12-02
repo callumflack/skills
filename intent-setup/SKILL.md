@@ -1,6 +1,6 @@
 ---
 name: intent-setup
-description: Look up preferred models for the six standalone Intent specialist skills (`intent-lead`, `intent-dev-bro`, `intent-diagram-maker`, `intent-ui-designer`, `intent-state-machine-auditor`, `intent-security-review`). Use when asked what model to use for an Intent skill, `/intent-setup`, or checking preferred vs original Sutter Hill models before choosing a chat model.
+description: Look up preferred models for the six standalone Intent specialist skills. Use when asked what model to use for an Intent skill or for `/intent-setup`.
 ---
 
 # Intent model lookup

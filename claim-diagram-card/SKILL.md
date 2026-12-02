@@ -3,6 +3,7 @@ name: claim-diagram-card
 description: Create or update mnemonic diagram cards for KB Claim notes. Use when the user asks to diagram, illustrate, make a Stutz-like card, make an ASCII memory diagram, or add a flash-card-style visual to a wiki claim.
 created: 2026-05-04
 modified: 2026-05-04
+disable-model-invocation: true
 ---
 
 # Claim Diagram Card

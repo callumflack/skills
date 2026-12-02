@@ -4,6 +4,7 @@ description: "Use when reading, reviewing, replying to, or pressure-testing a st
 created: 2026-04-28
 modified: 2026-04-28
 published: 2026-04-28
+disable-model-invocation: true
 ---
 
 # Interrogate Claim

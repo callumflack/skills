@@ -1,6 +1,7 @@
 ---
 name: accordion-plan
 description: Compresses ideation notes and early plans into concrete plain bullets when the user asks to keep them simple, skimmable, or at the headline level.
+disable-model-invocation: true
 ---
 
 - Write the lines the user needs to react to. Use plain bullets, one point per bullet, without bold labels or an explanatory paragraph under each point.

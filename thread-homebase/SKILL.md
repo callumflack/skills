@@ -1,6 +1,7 @@
 ---
 name: thread-homebase
 description: Reviews and prioritises Codex tasks when recovering forgotten work or deciding what to do next across projects.
+disable-model-invocation: true
 ---
 
 # Thread homebase

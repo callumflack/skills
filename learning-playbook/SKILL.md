@@ -1,6 +1,7 @@
 ---
 name: learning-playbook
 description: Reviews learning from project work, research, or repeated agent friction, proposes its appropriate reusable owner and reach, and applies explicitly approved changes. Use before promoting findings into playbooks, skills, checks, or agent guidance across repositories.
+disable-model-invocation: true
 ---
 
 # Learning Playbook

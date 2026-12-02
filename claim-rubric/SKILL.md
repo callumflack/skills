@@ -1,6 +1,7 @@
 ---
 name: claim-rubric
 description: Locate the claim inside a note and turn it into a stronger title. First decide claim vs resource, then apply the appropriate rubric. Use when naming or renaming notes, identifying the real assertion, or checking whether a title captures the note.
+disable-model-invocation: true
 ---
 
 # Claim Rubric

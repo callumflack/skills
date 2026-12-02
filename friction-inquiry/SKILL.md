@@ -1,6 +1,7 @@
 ---
 name: friction-inquiry
 description: Helps the user turn a spoken account, transcript, or rough note about work friction into an evidence-grounded understanding of the underlying issue. Use when the user wants to think through frustration, an unresolved objection, or repeated friction in product work, technical work, or collaboration with people or agents.
+disable-model-invocation: true
 ---
 
 # Friction inquiry

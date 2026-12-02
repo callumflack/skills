@@ -1,6 +1,7 @@
 ---
 name: build-loop-plan
 description: "Turn a spec or PRD into a local implementation plan with executable slices, evidence gates, and closeout rules. Use when the user wants child work kept in a local folder instead of published to an issue tracker."
+disable-model-invocation: true
 ---
 
 # Build Loop Plan

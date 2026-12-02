@@ -1,6 +1,7 @@
 ---
 name: capture-learning
 description: Captures a work iteration, correction or successful approach as source-grounded cases in the shared Homebase Learning corpus. Use when asked to record a learning or backfill a named chat, or when an agent selects consequential evidence worth preserving within the task’s authority.
+disable-model-invocation: true
 ---
 
 # Capture learning

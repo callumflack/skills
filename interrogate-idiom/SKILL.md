@@ -4,6 +4,7 @@ description: "Use when a note, quote, phrase, or conversation may contain a mine
 created: 2026-04-28
 modified: 2026-04-28
 published: 2026-04-28
+disable-model-invocation: true
 ---
 
 # Interrogate Idiom

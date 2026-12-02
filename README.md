@@ -87,6 +87,10 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
   ```sh
   npx skills@latest add callumflack/skills --skill ralph-iteration
   ```
+- **[`skill-shelf`](skill-shelf/SKILL.md)**. Search and read installed skills kept on the cold shelf (`~/.agents/shelf/`) on demand, or mount a shelf pack into a repository's `.agents/skills/`.
+  ```sh
+  npx skills@latest add callumflack/skills --skill skill-shelf
+  ```
 
 ## Code quality
 

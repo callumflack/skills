@@ -1,5 +1,10 @@
 # Worklog
 
+## 2026-12-01 — Add skill-shelf and mark slash-only authored skills
+
+- **Scope:** Add `skill-shelf` (`SKILL.md`, `scripts/shelf.mjs`, `scripts/shelf.test.mjs`, README, `skills.sh.json`, `package.json`) to search `~/.agents/shelf/` on demand and mount packs per repo; add `disable-model-invocation: true` plus Codex `agents/openai.yaml` (`policy.allow_implicit_invocation: false`) to 15 slash-only authored skills (and `openai.yaml` policy to `orchestrate-deepseek` and `orchestrate-fable`); tighten `intent-setup` description.
+- **Verified locally:** `npm run verify` (formatting, `42` active skills catalogue, 6 verbatim Intent checks, 4 Intent tests, 7 link-checker tests, 2 `skill-shelf` tests), `scripts/check-links.sh` (`42 authored; 99 registry skills` across all 5 runtimes), live `shelf.mjs` search/list checks, and paragraph checks pass.
+
 ## 2026-12-01 — Rename setup-intent to intent-setup and simplify to model lookup
 
 - **Scope:** Rename `setup-intent` to `intent-setup` (`<namespace>-setup` convention), remove `~/.claude/rules/intent-models.md`, and rewrite `intent-setup/SKILL.md` as a single preferred-model lookup table (with optional T3 `t3_thread_configure` switching when asked) rather than generating per-harness rule files or subagent wrappers.

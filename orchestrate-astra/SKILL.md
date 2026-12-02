@@ -1,6 +1,7 @@
 ---
 name: orchestrate-astra
 description: Uses Astra to orchestrate work and choose suitable agents for delegation.
+disable-model-invocation: true
 ---
 
 # Orchestrate Astra

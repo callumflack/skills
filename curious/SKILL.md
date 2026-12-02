@@ -1,6 +1,7 @@
 ---
 name: curious
 description: Explores an idea through attentive particulars, imaginative possibilities, and discoveries. Use when the user asks to be curious, follow an idea, or explore what it opens up.
+disable-model-invocation: true
 ---
 
 # Curious

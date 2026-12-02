@@ -1,6 +1,7 @@
 ---
 name: reframe
 description: Reconsiders a task, idea or way of working using Callum’s prompt-framing collection and relevant experience. Use when asked to reframe, find a better approach, deepen work without enlarging it, or explore what human-agent collaboration makes possible.
+disable-model-invocation: true
 ---
 
 # Reframe
