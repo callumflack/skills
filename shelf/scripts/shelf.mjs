@@ -22,13 +22,16 @@ const shelfDir = resolve(
 const manifestPath = resolve(
   process.env.SHELF_MANIFEST || join(dirname(shelfDir), ".skill-shelf.json"),
 );
+const MOUNT_ROOTS = [".agents/skills", ".claude/skills"];
+const SEARCH_LIMIT = 25;
 
 function usage() {
   console.log(`Usage:
   shelf.mjs list
-  shelf.mjs search <query...>
+  shelf.mjs search <query...> [--all]
   shelf.mjs mount <skill-or-pack> [--repo <dir>] [--local]
-  shelf.mjs unmount <skill-or-pack> [--repo <dir>]`);
+  shelf.mjs unmount <skill-or-pack> [--repo <dir>]
+  shelf.mjs status [--repo <dir>]`);
 }
 
 function safeLstat(target) {
@@ -69,7 +72,7 @@ function loadShelfSkills() {
   for (const [packName, pack] of Object.entries(packs)) {
     for (const skill of pack.skills ?? []) packBySkill.set(skill, packName);
   }
-  if (!existsSync(shelfDir)) return { packs, skills: [] };
+  if (!existsSync(shelfDir)) return { packs, packBySkill, skills: [] };
   const skills = [];
   for (const entry of readdirSync(shelfDir).sort()) {
     if (entry.startsWith(".")) continue;
@@ -88,7 +91,7 @@ function loadShelfSkills() {
       path: skillMd,
     });
   }
-  return { packs, skills };
+  return { packs, packBySkill, skills };
 }
 
 function cmdList() {
@@ -113,14 +116,19 @@ function cmdList() {
   }
 }
 
-function cmdSearch(terms) {
+function cmdSearch(rawTerms) {
+  const showAll = rawTerms.includes("--all");
+  const terms = rawTerms.filter((arg) => arg !== "--all");
   const query = terms.join(" ").trim().toLowerCase();
   if (!query) {
     console.error("error: provide a search query");
     process.exit(1);
   }
   const tokens = query.split(/\s+/).filter(Boolean);
-  const { skills } = loadShelfSkills();
+  const { packs, skills } = loadShelfSkills();
+  const isExactPack = Object.keys(packs).some(
+    (packName) => packName.toLowerCase() === query,
+  );
   const ranked = [];
   for (const skill of skills) {
     const nameL = skill.dirName.toLowerCase();
@@ -131,7 +139,8 @@ function cmdSearch(terms) {
     let score = 0;
     if (nameL === query) score += 100;
     else if (nameL.includes(query)) score += 60;
-    if (packL === query || packL.includes(query)) score += 30;
+    if (packL === query) score += 50;
+    else if (packL.includes(query)) score += 30;
     for (const token of tokens) {
       if (nameL.includes(token)) score += 20;
       if (packL.includes(token)) score += 10;
@@ -147,9 +156,18 @@ function cmdSearch(terms) {
     console.log(`No shelf skills matched "${query}".`);
     return;
   }
-  for (const { skill } of ranked.slice(0, 20)) {
+  const limit =
+    showAll || isExactPack || ranked.length <= SEARCH_LIMIT
+      ? ranked.length
+      : SEARCH_LIMIT;
+  for (const { skill } of ranked.slice(0, limit)) {
     console.log(
       `- ${skill.dirName} [${skill.pack}] (${skill.path})\n  ${skill.description}`,
+    );
+  }
+  if (ranked.length > limit) {
+    console.log(
+      `\n... and ${ranked.length - limit} more match(es) (pass --all or narrow your query)`,
     );
   }
 }
@@ -165,13 +183,13 @@ function resolveTargets(target) {
   process.exit(1);
 }
 
-function parseRepoArgs(rest) {
+function parseRepoArgs(rest, { allowLocal = false } = {}) {
   let repo = process.cwd();
   let local = false;
   for (let i = 0; i < rest.length; i++) {
     if (rest[i] === "--repo" && rest[i + 1]) {
       repo = resolve(rest[++i]);
-    } else if (rest[i] === "--local") {
+    } else if (allowLocal && rest[i] === "--local") {
       local = true;
     } else {
       console.error(`error: unknown option: ${rest[i]}`);
@@ -194,36 +212,54 @@ function gitExcludePath(repo) {
   }
 }
 
+function isShelfSymlink(linkPath, expectedName, realShelf) {
+  const info = safeLstat(linkPath);
+  if (!info || !info.isSymbolicLink()) return false;
+  const resolvedTarget = resolve(dirname(linkPath), readlinkSync(linkPath));
+  const expected = join(shelfDir, expectedName);
+  const expectedReal = join(realShelf, expectedName);
+  if (resolvedTarget === expected || resolvedTarget === expectedReal) {
+    return true;
+  }
+  try {
+    return existsSync(linkPath) && realpathSync(linkPath) === expectedReal;
+  } catch {
+    return false;
+  }
+}
+
 function cmdMount(target, rest) {
-  const { repo, local } = parseRepoArgs(rest);
+  const { repo, local } = parseRepoArgs(rest, { allowLocal: true });
   const names = resolveTargets(target);
-  const destRoot = join(repo, ".agents", "skills");
   const realShelf = existsSync(shelfDir) ? realpathSync(shelfDir) : shelfDir;
 
-  // Preflight every destination before writing any link.
-  for (const name of names) {
-    const link = join(destRoot, name);
-    const info = safeLstat(link);
-    if (!info) continue;
-    if (!info.isSymbolicLink()) {
-      console.error(`error: preserving non-symlink at ${link}`);
-      process.exit(1);
-    }
-    const resolvedTarget = resolve(dirname(link), readlinkSync(link));
-    const expected = join(shelfDir, name);
-    const expectedReal = join(realShelf, name);
-    if (resolvedTarget !== expected && resolvedTarget !== expectedReal) {
-      console.error(`error: preserving foreign symlink at ${link}`);
-      process.exit(1);
+  // Preflight every destination across all mount roots before writing any link.
+  for (const mountRoot of MOUNT_ROOTS) {
+    const destRoot = join(repo, mountRoot);
+    for (const name of names) {
+      const link = join(destRoot, name);
+      const info = safeLstat(link);
+      if (!info) continue;
+      if (!info.isSymbolicLink()) {
+        console.error(`error: preserving non-symlink at ${link}`);
+        process.exit(1);
+      }
+      if (!isShelfSymlink(link, name, realShelf)) {
+        console.error(`error: preserving foreign symlink at ${link}`);
+        process.exit(1);
+      }
     }
   }
 
-  mkdirSync(destRoot, { recursive: true });
-  for (const name of names) {
-    const link = join(destRoot, name);
-    const src = join(shelfDir, name);
-    if (safeLstat(link)) unlinkSync(link);
-    symlinkSync(src, link);
+  for (const mountRoot of MOUNT_ROOTS) {
+    const destRoot = join(repo, mountRoot);
+    mkdirSync(destRoot, { recursive: true });
+    for (const name of names) {
+      const link = join(destRoot, name);
+      const src = join(shelfDir, name);
+      if (safeLstat(link)) unlinkSync(link);
+      symlinkSync(src, link);
+    }
   }
 
   let excluded = 0;
@@ -236,11 +272,13 @@ function cmdMount(target, rest) {
         : [];
       const lineSet = new Set(existing);
       const additions = [];
-      for (const name of names) {
-        const entry = `.agents/skills/${name}`;
-        if (!lineSet.has(entry)) {
-          additions.push(entry);
-          lineSet.add(entry);
+      for (const mountRoot of MOUNT_ROOTS) {
+        for (const name of names) {
+          const entry = `${mountRoot}/${name}`;
+          if (!lineSet.has(entry)) {
+            additions.push(entry);
+            lineSet.add(entry);
+          }
         }
       }
       if (additions.length) {
@@ -255,31 +293,27 @@ function cmdMount(target, rest) {
     }
   }
 
+  const rootLabels = MOUNT_ROOTS.map((r) => `${r}/`).join(" and ");
   console.log(
-    `ok: mounted ${names.length} skill(s) into ${destRoot}${local ? ` (${excluded} added to .git/info/exclude)` : ""}`,
+    `ok: mounted ${names.length} skill(s) into ${rootLabels} in ${repo}${local ? ` (${excluded} added to .git/info/exclude)` : ""}`,
   );
 }
 
 function cmdUnmount(target, rest) {
   const { repo } = parseRepoArgs(rest);
   const names = resolveTargets(target);
-  const destRoot = join(repo, ".agents", "skills");
   const realShelf = existsSync(shelfDir) ? realpathSync(shelfDir) : shelfDir;
   let removed = 0;
   const removedEntries = new Set();
 
-  for (const name of names) {
-    const link = join(destRoot, name);
-    const info = safeLstat(link);
-    if (!info || !info.isSymbolicLink()) continue;
-    const resolvedTarget = resolve(dirname(link), readlinkSync(link));
-    if (
-      resolvedTarget === join(shelfDir, name) ||
-      resolvedTarget === join(realShelf, name)
-    ) {
+  for (const mountRoot of MOUNT_ROOTS) {
+    const destRoot = join(repo, mountRoot);
+    for (const name of names) {
+      const link = join(destRoot, name);
+      if (!isShelfSymlink(link, name, realShelf)) continue;
       unlinkSync(link);
       removed++;
-      removedEntries.add(`.agents/skills/${name}`);
+      removedEntries.add(`${mountRoot}/${name}`);
     }
   }
 
@@ -292,7 +326,53 @@ function cmdUnmount(target, rest) {
     }
   }
 
-  console.log(`ok: unmounted ${removed} shelf skill(s) from ${destRoot}`);
+  const rootLabels = MOUNT_ROOTS.map((r) => `${r}/`).join(" and ");
+  console.log(
+    `ok: unmounted ${removed} shelf link(s) from ${rootLabels} in ${repo}`,
+  );
+}
+
+function cmdStatus(rest) {
+  const { repo } = parseRepoArgs(rest);
+  const { packBySkill } = loadShelfSkills();
+  const realShelf = existsSync(shelfDir) ? realpathSync(shelfDir) : shelfDir;
+  const mounted = new Map();
+
+  for (const mountRoot of MOUNT_ROOTS) {
+    const destRoot = join(repo, mountRoot);
+    if (!existsSync(destRoot)) continue;
+    for (const entry of readdirSync(destRoot).sort()) {
+      if (entry.startsWith(".")) continue;
+      const link = join(destRoot, entry);
+      if (!isShelfSymlink(link, entry, realShelf)) continue;
+      if (!mounted.has(entry)) {
+        mounted.set(entry, {
+          pack: packBySkill.get(entry) ?? "unpacked",
+          roots: [],
+        });
+      }
+      mounted.get(entry).roots.push(mountRoot);
+    }
+  }
+
+  if (!mounted.size) {
+    console.log(`No shelf skills mounted in ${repo}.`);
+    return;
+  }
+
+  const byPack = new Map();
+  for (const [name, info] of [...mounted.entries()].sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
+    if (!byPack.has(info.pack)) byPack.set(info.pack, []);
+    byPack.get(info.pack).push(`${name} (${info.roots.join(", ")})`);
+  }
+  console.log(`Mounted shelf skills in ${repo} (${mounted.size}):`);
+  for (const [packName, items] of [...byPack.entries()].sort(([a], [b]) =>
+    a.localeCompare(b),
+  )) {
+    console.log(`- ${packName}: ${items.join(", ")}`);
+  }
 }
 
 const [cmd, ...args] = process.argv.slice(2);
@@ -314,6 +394,8 @@ if (!cmd || cmd === "--help" || cmd === "-h") {
     process.exit(1);
   }
   cmdUnmount(args[0], args.slice(1));
+} else if (cmd === "status") {
+  cmdStatus(args);
 } else {
   console.error(`error: unknown command: ${cmd}`);
   usage();

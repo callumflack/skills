@@ -1,5 +1,9 @@
 # Worklog
 
+## 2026-12-02 — Rename skill-shelf to shelf and fix search and mount
+
+- **Scope:** Rename `skill-shelf` to `shelf` (`shelf/SKILL.md`, `README.md`, `skills.sh.json`, `package.json`, `scripts/link-skills.sh`), teach bare `/shelf` to immediately list packs and repo mount status instead of returning nothing, fix `shelf.mjs search` so exact pack queries (e.g. `cloudflare`) and `--all` return every match without silent 20-item truncation (capping broad queries at 25 with a remaining count), and fix `mount`/`unmount`/`status` to target both `<repo>/.agents/skills/` and `<repo>/.claude/skills/` so mounted skills appear in Claude Code as well as Antigravity/Codex/Cursor.
+
 ## 2026-12-01 — Add skill-shelf and mark slash-only authored skills
 
 - **Scope:** Add `skill-shelf` (`SKILL.md`, `scripts/shelf.mjs`, `scripts/shelf.test.mjs`, README, `skills.sh.json`, `package.json`) to search `~/.agents/shelf/` on demand and mount packs per repo; add `disable-model-invocation: true` plus Codex `agents/openai.yaml` (`policy.allow_implicit_invocation: false`) to 15 slash-only authored skills (and `openai.yaml` policy to `orchestrate-deepseek` and `orchestrate-fable`); tighten `intent-setup` description.
