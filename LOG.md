@@ -1,5 +1,9 @@
 # Worklog
 
+## 2026-12-02 — Retire shelf skill
+
+- **Scope:** Moved `shelf/` to `archive/shelf/` and removed `shelf` from `README.md`, `skills.sh.json`, `package.json`, and all runtime symlinks (reclaiming ~213 chars of Claude Auto headroom; `41` authored skills, `105` registry skills).
+
 ## 2026-12-02 — Rename skill-shelf to shelf and fix search and mount
 
 - **Scope:** Rename `skill-shelf` to `shelf` (`shelf/SKILL.md`, `README.md`, `skills.sh.json`, `package.json`, `scripts/link-skills.sh`), teach bare `/shelf` to immediately list packs and repo mount status instead of returning nothing, fix `shelf.mjs search` so exact pack queries (e.g. `cloudflare`) and `--all` return every match without silent 20-item truncation (capping broad queries at 25 with a remaining count), and fix `mount`/`unmount`/`status` to target both `<repo>/.agents/skills/` and `<repo>/.claude/skills/` so mounted skills appear in Claude Code as well as Antigravity/Codex/Cursor.

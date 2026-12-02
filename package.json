@@ -8,10 +8,9 @@
     "catalogue:check": "node scripts/check-catalogue.mjs",
     "publication:refresh": "node scripts/refresh-publication.mjs",
     "links:test": "node --test scripts/check-links.test.mjs",
-    "shelf:test": "node --test shelf/scripts/shelf.test.mjs",
     "intent:check": "node scripts/check-intent-source.mjs",
     "intent:test": "node --test scripts/check-intent-source.test.mjs",
-    "verify": "npm run format:check && prettier --check scripts/check-catalogue.mjs scripts/refresh-publication.mjs scripts/*intent*.mjs shelf/scripts/*.mjs package.json skills.sh.json && npm run catalogue:check && npm run intent:check && npm run intent:test && npm run links:test && npm run shelf:test"
+    "verify": "npm run format:check && prettier --check scripts/check-catalogue.mjs scripts/refresh-publication.mjs scripts/*intent*.mjs package.json skills.sh.json && npm run catalogue:check && npm run intent:check && npm run intent:test && npm run links:test"
   },
   "devDependencies": {
     "husky": "^9.1.7",
