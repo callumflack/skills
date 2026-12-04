@@ -90,6 +90,14 @@ For UI work, start with [`ui-grammar`](ui-grammar/SKILL.md). Use [`code-stacks`]
 
 ## Code quality
 
+- **[`choose-oracle`](choose-oracle/SKILL.md)**. Pick the cheapest falsifiable verification oracle by failure sphere, check live frequency and code seam first, and block redundant unit mocks or premature TLA+ models.
+  ```sh
+  npx skills@latest add callumflack/skills --skill choose-oracle
+  ```
+- **[`event-order-walk`](event-order-walk/SKILL.md)**. Drive real stateful async code against held-promise ports with a seeded event-order walk, faults on every request kind including reads, and a quiet-period end-state check.
+  ```sh
+  npx skills@latest add callumflack/skills --skill event-order-walk
+  ```
 - **[`react-feature-composition`](react-feature-composition/SKILL.md)**. Guide React/Next feature composition before implementation and during reshaping: route/runtime boundaries, services, selectors, controller hooks, presentation models, layout/view ownership, and focused effects.
   ```sh
   npx skills@latest add callumflack/skills --skill react-feature-composition

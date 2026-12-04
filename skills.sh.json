@@ -34,6 +34,8 @@
       "title": "Code quality",
       "description": "Shape code boundaries, prevent regressions, and reduce reader load.",
       "skills": [
+        "choose-oracle",
+        "event-order-walk",
         "react-feature-composition",
         "react-build-lens",
         "codebase-design-axes",
